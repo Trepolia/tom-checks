@@ -1,0 +1,1842 @@
+{
+  "assessment-results": {
+    "uuid": "2a99237e-1de9-4087-81a9-8e32f478a748",
+    "metadata": {
+      "title": "Practice GDPR TOM Baseline - Assessment Results",
+      "last-modified": "2026-12-11T10:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.3",
+      "roles": [
+        {
+          "id": "assessor",
+          "title": "Practice Owner / Self-Assessor"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "b9d7d56a-77b1-4dc1-90d5-439bdbdc30e7",
+          "type": "organization",
+          "name": "Solo Practice (Anonymised)"
+        }
+      ]
+    },
+    "import-ap": {
+      "href": "controls/tom-catalog.yaml",
+      "remarks": "Practice GDPR TOM catalog and profile baseline."
+    },
+    "results": [
+      {
+        "uuid": "7d14a287-532d-4789-9736-b971fa964df7",
+        "title": "GDPR Technical and Organisational Measures Assessment",
+        "description": "Automated macOS baseline, local evidence-freshness, and attestation checks mapped to GDPR, ISO/IEC 27001:2022, and NIST SP 800-53 Rev 5.",
+        "start": "2026-12-11T10:00:00Z",
+        "end": "2026-12-11T10:00:00Z",
+        "reviewed-controls": {
+          "description": "Enabled TOM controls from practice baseline.",
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": "TOM-01"
+                },
+                {
+                  "control-id": "TOM-02"
+                },
+                {
+                  "control-id": "TOM-03"
+                },
+                {
+                  "control-id": "TOM-04"
+                },
+                {
+                  "control-id": "TOM-05"
+                },
+                {
+                  "control-id": "TOM-06"
+                },
+                {
+                  "control-id": "TOM-07"
+                },
+                {
+                  "control-id": "TOM-08"
+                },
+                {
+                  "control-id": "TOM-09"
+                },
+                {
+                  "control-id": "TOM-10"
+                },
+                {
+                  "control-id": "TOM-11"
+                },
+                {
+                  "control-id": "TOM-12"
+                },
+                {
+                  "control-id": "TOM-13"
+                },
+                {
+                  "control-id": "TOM-16"
+                },
+                {
+                  "control-id": "TOM-17"
+                },
+                {
+                  "control-id": "TOM-18"
+                },
+                {
+                  "control-id": "TOM-19"
+                },
+                {
+                  "control-id": "TOM-20"
+                },
+                {
+                  "control-id": "TOM-21"
+                },
+                {
+                  "control-id": "TOM-22"
+                },
+                {
+                  "control-id": "TOM-23"
+                },
+                {
+                  "control-id": "TOM-24"
+                },
+                {
+                  "control-id": "TOM-26"
+                },
+                {
+                  "control-id": "TOM-27"
+                },
+                {
+                  "control-id": "TOM-28"
+                },
+                {
+                  "control-id": "TOM-29"
+                },
+                {
+                  "control-id": "TOM-30"
+                },
+                {
+                  "control-id": "TOM-31"
+                }
+              ]
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "f0b287b5-ae6f-4484-812a-35cc9e8871e7",
+            "title": "Check output for TOM-01: Full-disk encryption (FileVault)",
+            "description": "Criterion: fdesetup status reports 'FileVault is On.' | Observed: FileVault full-disk encryption is On.",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-01",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "77dd217a-cdce-4df3-bfa5-85e35315f5b6",
+            "title": "Check output for TOM-02: Host application firewall enabled",
+            "description": "Criterion: socketfilterfw --getglobalstate reports firewall enabled (state = 1). | Observed: macOS Application Firewall is enabled.",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-02",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "de93febe-ef1c-414b-9c81-adbd8a076167",
+            "title": "Check output for TOM-03: Operating system security updates current",
+            "description": "Criterion: softwareupdate -l reports 'No new software available.' | Observed: No pending macOS software updates.",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-03",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "4906121f-eaff-40f3-9b11-a0097a4e41a2",
+            "title": "Check output for TOM-04: Regular encrypted backups (Time Machine)",
+            "description": "Criterion: tmutil latestbackup exists and is at most 7 days old. | Observed: Latest Time Machine backup is 2 day(s) old (2026-12-09).",
+            "methods": [
+              "TEST"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-04",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "aee3d592-13be-41e7-8331-5b0efcd9218e",
+            "title": "Check output for TOM-05: Record of Processing Activities (RoPA)",
+            "description": "Criterion: processing-register file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'processing-register' reviewed 45 day(s) ago (2026-10-27, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-05",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "9cc36b90-d9f1-4333-b93a-7ed5a9b8cefa",
+            "title": "Check output for TOM-06: Client and website Privacy Notice",
+            "description": "Criterion: privacy-notice file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'privacy-notice' reviewed 45 day(s) ago (2026-10-27, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-06",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "4a56f63f-7549-468c-8be3-f704a263dcb5",
+            "title": "Check output for TOM-07: Data Retention and Deletion Schedule",
+            "description": "Criterion: retention-schedule file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'retention-schedule' reviewed 120 day(s) ago (2026-08-13, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-07",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "13c548b0-2658-4683-9eb2-45490ee793bc",
+            "title": "Check output for TOM-08: Processor and Sub-processor DPA Register",
+            "description": "Criterion: processor-dpa-list file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'processor-dpa-list' is stale: 390 day(s) old (last reviewed 2025-11-16, limit 365 days).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-08",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "fail",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "6b478f9a-70a4-480f-8daf-929509fcfa4b",
+            "title": "Check output for TOM-09: Personal Data Breach Log and Notification Runbook",
+            "description": "Criterion: breach-log file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'breach-log' reviewed 30 day(s) ago (2026-11-11, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-09",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "2be000d3-1f56-423b-b88f-be194e774a8a",
+            "title": "Check output for TOM-10: DPIA Screening and DPO Necessity Decision",
+            "description": "Criterion: dpia-dpo-decision file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'dpia-dpo-decision' reviewed 90 day(s) ago (2026-09-12, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-10",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "36e6feab-a763-4e6f-9902-51a1ccf5e69c",
+            "title": "Check output for TOM-11: Multi-factor authentication on Google and critical accounts",
+            "description": "Criterion: Manual attestation confirming MFA on primary accounts recorded within 180 days. | Observed: Attestation expired: 210 day(s) old (attested 2026-05-15, limit 180 days).",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-11",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "attestation_due",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "b4f6e1b7-b577-4f4a-89ea-7f113c77db09",
+            "title": "Check output for TOM-12: Password manager and unique credentials enforced",
+            "description": "Criterion: Manual attestation confirming password manager usage recorded within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Password manager vault audit.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-12",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "5aa75ecf-ada8-4eea-9750-9d76e6aa15ec",
+            "title": "Check output for TOM-13: Workstation auto-lock and physical device security",
+            "description": "Criterion: Manual attestation confirming screen auto-lock and physical lock rules within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Screen lock timeout <= 5 min verified.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-13",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "e5e47725-0282-40c8-947c-19bdb2e07108",
+            "title": "Check output for TOM-16: Physical security of premises, safes, and equipment",
+            "description": "Criterion: Manual attestation confirming locked premises/safe storage for physical records and backup media within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Locked office & backup drive safe verified.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-16",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "781711c7-2a6f-45f9-823a-7cdf9ea499b2",
+            "title": "Check output for TOM-17: Network segregation and perimeter firewall",
+            "description": "Criterion: Manual attestation confirming router/perimeter firewall enabled and work systems segregated from guest/IoT networks within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Router firewall and guest VLAN segregation verified.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-17",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "cde12994-7ff5-458d-a57e-0dcfe7b05546",
+            "title": "Check output for TOM-18: Individual named accounts and authorisation register",
+            "description": "Criterion: authorisation-register file exists linking each account to 1 named person (no shared logins) and documenting access rights, reviewed within 365 days. | Observed: Evidence 'authorisation-register' reviewed 30 day(s) ago (2026-11-11, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-18",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "de27b524-a89a-4f16-b0ed-c4f93f1e47b5",
+            "title": "Check output for TOM-19: Least-privilege technical access enforcement and periodic review",
+            "description": "Criterion: Manual attestation confirming least-privilege roles, restricted admin rights, and semi-annual permission review within 180 days. | Observed: Attested 45 day(s) ago (2026-10-27): Least-privilege roles & semi-annual access review.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-19",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "e44c01c2-f1f8-4398-801b-6451b60a745d",
+            "title": "Check output for TOM-20: System access and security audit logging",
+            "description": "Criterion: Manual attestation confirming access and authentication logfiles are enabled, protected, retained, and reviewed within 180 days. | Observed: Attested 45 day(s) ago (2026-10-27): System access and authentication logfiles verified.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-20",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "b46bd57d-80fe-45ad-a2ec-152f1641dee9",
+            "title": "Check output for TOM-21: Technical vulnerability and patch management procedure",
+            "description": "Criterion: patch-management file exists documenting vulnerability monitoring, severity SLAs, and remediation tracking, reviewed within 180 days. | Observed: Evidence 'patch-management' reviewed 45 day(s) ago (2026-10-27, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-21",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "5b9fab30-3fb3-4fcb-852c-a4ae3bd2f926",
+            "title": "Check output for TOM-22: Browsers, third-party apps, and anti-malware definitions current",
+            "description": "Criterion: Manual attestation confirming browsers, third-party apps, and virus/malware scanner signatures auto-update and are current within 90 days. | Observed: Attested 20 day(s) ago (2026-11-21): Browsers, apps, and XProtect signatures current.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-22",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "6a37169c-6e1e-4cb4-a12b-5e6fc92852dd",
+            "title": "Check output for TOM-23: Backup restore testing and timely recovery verification",
+            "description": "Criterion: backup-restore-test log exists proving timely restoration of personal data from backup within 180 days. | Observed: Evidence 'backup-restore-test' reviewed 40 day(s) ago (2026-11-01, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-23",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "2f865b8b-6c4d-41e8-89d7-dc9b1aacbf66",
+            "title": "Check output for TOM-24: System redundancy and single-point-of-failure assessment",
+            "description": "Criterion: redundancy-assessment file exists evaluating where double systems or failover components are required for availability, reviewed within 365 days. | Observed: Evidence 'redundancy-assessment' reviewed 90 day(s) ago (2026-09-12, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-24",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "e05ddca9-6401-4a02-ad97-f78856f9033a",
+            "title": "Check output for TOM-26: Encryption of personal data in transit and in cloud/portable storage",
+            "description": "Criterion: Manual attestation confirming TLS/HTTPS for data in transit and encryption of portable media and cloud exports within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): TLS/HTTPS and encrypted archive transfers verified.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-26",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "246a3f18-e3a0-47db-9a18-973da8b4c3f4",
+            "title": "Check output for TOM-27: Keyed cryptographic hashing for pseudonymisation of personal data",
+            "description": "Criterion: Manual attestation confirming salted/keyed hashing (e.g. HMAC-SHA256) is used where identifiers are pseudonymised (or N/A scope documented) within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Keyed HMAC-SHA256 pseudonymisation policy verified.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-27",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "138fb015-b6ce-4b86-b3cf-a70b7b51ffc6",
+            "title": "Check output for TOM-28: Data minimisation via client-side and on-device processing",
+            "description": "Criterion: privacy-by-design-architecture note exists documenting minimal server-side processing and preference for user-device execution, reviewed within 365 days. | Observed: Evidence 'privacy-by-design-architecture' reviewed 90 day(s) ago (2026-09-12, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-28",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "7ae66759-5070-4c60-9f4e-1778442c47dd",
+            "title": "Check output for TOM-29: AI tool, plugin, and browser extension allow-list",
+            "description": "Criterion: ai-tool-allowlist file exists listing approved AI tools, plugins, and browser extensions (blocking or gating unapproved tools), reviewed within 180 days. | Observed: Evidence 'ai-tool-allowlist' reviewed 30 day(s) ago (2026-11-11, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-29",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "1af8ce26-e0b4-46c1-b60f-5125d1eb5624",
+            "title": "Check output for TOM-30: Pseudonymisation or anonymisation of personal data before AI tool input",
+            "description": "Criterion: Manual attestation confirming personal data is pseudonymised or anonymised before input into any AI tool within 180 days. | Observed: Attested 30 day(s) ago (2026-11-11): Pre-AI PII pseudonymisation/anonymisation verified.",
+            "methods": [
+              "INTERVIEW"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-30",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "ab3725fc-d884-4c2d-98ca-3564f327e4d5",
+            "title": "Check output for TOM-31: Cross-storage PII and secret discovery scan log (with OCR and sample test)",
+            "description": "Criterion: pii-secret-scan-log records dated scan results across laptop, cloud drives, email attachments, notes, and code repos with OCR enabled and synthetic sample-file test verification within 90 days. | Observed: Evidence 'pii-secret-scan-log' reviewed 15 day(s) ago (2026-11-26, via metadata).",
+            "methods": [
+              "EXAMINE"
+            ],
+            "collected": "2026-12-11T10:00:00Z",
+            "props": [
+              {
+                "name": "control-id",
+                "value": "TOM-31",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "uuid": "16949b84-62c4-4eec-bfe6-c0f5eff68a9c",
+            "title": "TOM-01: Full-disk encryption (FileVault) (pass)",
+            "description": "FileVault full-disk encryption is On.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-01_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "FileVault full-disk encryption is On."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "f0b287b5-ae6f-4484-812a-35cc9e8871e7"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(a)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.24",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SC-28, SC-13",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "c1067549-2c81-436e-8819-5ec45b3bb02a",
+            "title": "TOM-02: Host application firewall enabled (pass)",
+            "description": "macOS Application Firewall is enabled.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-02_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "macOS Application Firewall is enabled."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "77dd217a-cdce-4df3-bfa5-85e35315f5b6"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.20",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SC-7",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "4fd0fe05-6f71-4dd1-b7b2-bbb5f1b113e8",
+            "title": "TOM-03: Operating system security updates current (pass)",
+            "description": "No pending macOS software updates.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-03_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "No pending macOS software updates."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "de93febe-ef1c-414b-9c81-adbd8a076167"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b), Art. 32(1)(d)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.8",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SI-2, RA-5",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "0412a0f8-5fff-4a71-acb4-2a2955bb220c",
+            "title": "TOM-04: Regular encrypted backups (Time Machine) (pass)",
+            "description": "Latest Time Machine backup is 2 day(s) old (2026-12-09).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-04_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Latest Time Machine backup is 2 day(s) old (2026-12-09)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "4906121f-eaff-40f3-9b11-a0097a4e41a2"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(c)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.13",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "CP-9",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "24ab77f0-1cac-4009-8dd0-a0ee7d70c4dd",
+            "title": "TOM-05: Record of Processing Activities (RoPA) (pass)",
+            "description": "Evidence 'processing-register' reviewed 45 day(s) ago (2026-10-27, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-05_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'processing-register' reviewed 45 day(s) ago (2026-10-27, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "aee3d592-13be-41e7-8331-5b0efcd9218e"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 30",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.34",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "PT-1, PT-3",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "47743355-6eea-41c3-9c5e-934d176306b8",
+            "title": "TOM-06: Client and website Privacy Notice (pass)",
+            "description": "Evidence 'privacy-notice' reviewed 45 day(s) ago (2026-10-27, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-06_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'privacy-notice' reviewed 45 day(s) ago (2026-10-27, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "9cc36b90-d9f1-4333-b93a-7ed5a9b8cefa"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 13, Art. 14",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.34",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "PT-5, TR-1",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "498f7c6b-f36a-40f3-bbdb-7c8fdcb14dcf",
+            "title": "TOM-07: Data Retention and Deletion Schedule (pass)",
+            "description": "Evidence 'retention-schedule' reviewed 120 day(s) ago (2026-08-13, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-07_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'retention-schedule' reviewed 120 day(s) ago (2026-08-13, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "4a56f63f-7549-468c-8be3-f704a263dcb5"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 5(1)(e)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.34, A.8.10",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SI-12, PT-2",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "bc64f9ef-0c42-43ce-b714-a80d88a49a60",
+            "title": "TOM-08: Processor and Sub-processor DPA Register (fail)",
+            "description": "Evidence 'processor-dpa-list' is stale: 390 day(s) old (last reviewed 2025-11-16, limit 365 days).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-08_obj",
+              "status": {
+                "state": "not-satisfied",
+                "reason": "Evidence 'processor-dpa-list' is stale: 390 day(s) old (last reviewed 2025-11-16, limit 365 days)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "13c548b0-2658-4683-9eb2-45490ee793bc"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "fail",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 28",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.20",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SA-9, SA-4",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "8cb4e89c-2e5a-47a4-87f5-cecfb871af70",
+            "title": "TOM-09: Personal Data Breach Log and Notification Runbook (pass)",
+            "description": "Evidence 'breach-log' reviewed 30 day(s) ago (2026-11-11, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-09_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'breach-log' reviewed 30 day(s) ago (2026-11-11, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "6b478f9a-70a4-480f-8daf-929509fcfa4b"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 33, Art. 34",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.26",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "IR-6, IR-4",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "f64b58e5-d24e-49bb-a030-ede684efe384",
+            "title": "TOM-10: DPIA Screening and DPO Necessity Decision (pass)",
+            "description": "Evidence 'dpia-dpo-decision' reviewed 90 day(s) ago (2026-09-12, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-10_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'dpia-dpo-decision' reviewed 90 day(s) ago (2026-09-12, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "2be000d3-1f56-423b-b88f-be194e774a8a"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 35, Art. 37",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.34",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "RA-8, PT-1",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "6574fa6f-a290-47f2-9cc1-1f5ee63769da",
+            "title": "TOM-11: Multi-factor authentication on Google and critical accounts (attestation_due)",
+            "description": "Attestation expired: 210 day(s) old (attested 2026-05-15, limit 180 days).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-11_obj",
+              "status": {
+                "state": "not-satisfied",
+                "reason": "Attestation expired: 210 day(s) old (attested 2026-05-15, limit 180 days)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "36e6feab-a763-4e6f-9902-51a1ccf5e69c"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "attestation_due",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.5",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "IA-2",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "682252df-e08d-443e-8133-b7625d962d42",
+            "title": "TOM-12: Password manager and unique credentials enforced (pass)",
+            "description": "Attested 60 day(s) ago (2026-10-12): Password manager vault audit.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-12_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 60 day(s) ago (2026-10-12): Password manager vault audit."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "b4f6e1b7-b577-4f4a-89ea-7f113c77db09"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.17",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "IA-5",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "5a8bb39f-12fe-4dd1-ace3-8a4d3fb646a6",
+            "title": "TOM-13: Workstation auto-lock and physical device security (pass)",
+            "description": "Attested 60 day(s) ago (2026-10-12): Screen lock timeout <= 5 min verified.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-13_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 60 day(s) ago (2026-10-12): Screen lock timeout <= 5 min verified."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "5aa75ecf-ada8-4eea-9750-9d76e6aa15ec"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.7.7",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "AC-11",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "ae7b2c09-6a8e-481b-8045-c65b7d2ee5aa",
+            "title": "TOM-16: Physical security of premises, safes, and equipment (pass)",
+            "description": "Attested 60 day(s) ago (2026-10-12): Locked office & backup drive safe verified.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-16_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 60 day(s) ago (2026-10-12): Locked office & backup drive safe verified."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "e5e47725-0282-40c8-947c-19bdb2e07108"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.7.1, A.7.2, A.7.3, A.7.8",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "PE-2, PE-3, PE-5",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "f2bee82b-d39b-47a7-a965-a70c7c942ee0",
+            "title": "TOM-17: Network segregation and perimeter firewall (pass)",
+            "description": "Attested 60 day(s) ago (2026-10-12): Router firewall and guest VLAN segregation verified.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-17_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 60 day(s) ago (2026-10-12): Router firewall and guest VLAN segregation verified."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "781711c7-2a6f-45f9-823a-7cdf9ea499b2"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.20, A.8.22",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SC-7, AC-4",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "0de2be49-a026-4eaf-b954-dfacbf1f61fa",
+            "title": "TOM-18: Individual named accounts and authorisation register (pass)",
+            "description": "Evidence 'authorisation-register' reviewed 30 day(s) ago (2026-11-11, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-18_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'authorisation-register' reviewed 30 day(s) ago (2026-11-11, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "cde12994-7ff5-458d-a57e-0dcfe7b05546"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b), Art. 32(4), Art. 5(1)(f)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.15, A.5.16, A.5.18",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "AC-2, IA-2, AC-6",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "ee1f514e-30bd-43a7-8d3b-848b7cc928fc",
+            "title": "TOM-19: Least-privilege technical access enforcement and periodic review (pass)",
+            "description": "Attested 45 day(s) ago (2026-10-27): Least-privilege roles & semi-annual access review.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-19_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 45 day(s) ago (2026-10-27): Least-privilege roles & semi-annual access review."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "de27b524-a89a-4f16-b0ed-c4f93f1e47b5"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b), Art. 5(1)(f), Art. 25(2)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.2, A.5.15, A.5.18",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "AC-6, AC-3, AC-2",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "07ec3d66-50ba-417c-8aff-0ca7aa50fcf3",
+            "title": "TOM-20: System access and security audit logging (pass)",
+            "description": "Attested 45 day(s) ago (2026-10-27): System access and authentication logfiles verified.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-20_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 45 day(s) ago (2026-10-27): System access and authentication logfiles verified."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "e44c01c2-f1f8-4398-801b-6451b60a745d"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b), Art. 32(1)(d), Art. 5(2)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.15, A.8.16",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "AU-2, AU-3, AU-6, AU-9, AU-12",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "184c82af-36e8-4ba1-bd75-7c437902c917",
+            "title": "TOM-21: Technical vulnerability and patch management procedure (pass)",
+            "description": "Evidence 'patch-management' reviewed 45 day(s) ago (2026-10-27, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-21_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'patch-management' reviewed 45 day(s) ago (2026-10-27, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "b46bd57d-80fe-45ad-a2ec-152f1641dee9"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b), Art. 32(1)(d)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.8",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "RA-5, SI-2",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "98419771-2888-44a2-bd7c-fd3317a7dacd",
+            "title": "TOM-22: Browsers, third-party apps, and anti-malware definitions current (pass)",
+            "description": "Attested 20 day(s) ago (2026-11-21): Browsers, apps, and XProtect signatures current.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-22_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 20 day(s) ago (2026-11-21): Browsers, apps, and XProtect signatures current."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "5b9fab30-3fb3-4fcb-852c-a4ae3bd2f926"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b), Art. 32(1)(d)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.7, A.8.8, A.8.19",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SI-2, SI-3",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "fbcdd011-22ba-4e85-8d29-30211ecaeb4c",
+            "title": "TOM-23: Backup restore testing and timely recovery verification (pass)",
+            "description": "Evidence 'backup-restore-test' reviewed 40 day(s) ago (2026-11-01, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-23_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'backup-restore-test' reviewed 40 day(s) ago (2026-11-01, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "6a37169c-6e1e-4cb4-a12b-5e6fc92852dd"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(c), Art. 32(1)(d)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.13, A.5.30",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "CP-9, CP-10, CP-4",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "9b0bb49d-d2e9-4785-8358-2c869856dc58",
+            "title": "TOM-24: System redundancy and single-point-of-failure assessment (pass)",
+            "description": "Evidence 'redundancy-assessment' reviewed 90 day(s) ago (2026-09-12, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-24_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'redundancy-assessment' reviewed 90 day(s) ago (2026-09-12, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "2f865b8b-6c4d-41e8-89d7-dc9b1aacbf66"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(b), Art. 32(1)(c)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.14",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "CP-2, SI-13",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "c97aabdf-4778-4a21-8b73-e70be615d804",
+            "title": "TOM-26: Encryption of personal data in transit and in cloud/portable storage (pass)",
+            "description": "Attested 60 day(s) ago (2026-10-12): TLS/HTTPS and encrypted archive transfers verified.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-26_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 60 day(s) ago (2026-10-12): TLS/HTTPS and encrypted archive transfers verified."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "e05ddca9-6401-4a02-ad97-f78856f9033a"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(a)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.24",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SC-8, SC-12, SC-13",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "16a6c526-9d18-441c-a7a2-f08d82ca03e7",
+            "title": "TOM-27: Keyed cryptographic hashing for pseudonymisation of personal data (pass)",
+            "description": "Attested 60 day(s) ago (2026-10-12): Keyed HMAC-SHA256 pseudonymisation policy verified.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-27_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 60 day(s) ago (2026-10-12): Keyed HMAC-SHA256 pseudonymisation policy verified."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "246a3f18-e3a0-47db-9a18-973da8b4c3f4"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(a), Art. 25(1)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.11, A.8.24, A.5.34",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SI-19, SC-13",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "eed03cf8-6138-4d3c-a9d1-72341e68c55a",
+            "title": "TOM-28: Data minimisation via client-side and on-device processing (pass)",
+            "description": "Evidence 'privacy-by-design-architecture' reviewed 90 day(s) ago (2026-09-12, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-28_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'privacy-by-design-architecture' reviewed 90 day(s) ago (2026-09-12, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "138fb015-b6ce-4b86-b3cf-a70b7b51ffc6"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 5(1)(c), Art. 25(1), Art. 25(2)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.34, A.8.27",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "PT-3, SA-8",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "f7e27f95-fc22-4db8-b792-d50638c090ce",
+            "title": "TOM-29: AI tool, plugin, and browser extension allow-list (pass)",
+            "description": "Evidence 'ai-tool-allowlist' reviewed 30 day(s) ago (2026-11-11, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-29_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'ai-tool-allowlist' reviewed 30 day(s) ago (2026-11-11, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "7ae66759-5070-4c60-9f4e-1778442c47dd"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 28, Art. 25(1), Art. 32(1)(b)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.5.10, A.5.19, A.8.19",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "CM-7, SA-9",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "f197fb00-9774-42b6-85a4-9d38fe81f4c9",
+            "title": "TOM-30: Pseudonymisation or anonymisation of personal data before AI tool input (pass)",
+            "description": "Attested 30 day(s) ago (2026-11-11): Pre-AI PII pseudonymisation/anonymisation verified.",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-30_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Attested 30 day(s) ago (2026-11-11): Pre-AI PII pseudonymisation/anonymisation verified."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "1af8ce26-e0b4-46c1-b60f-5125d1eb5624"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 5(1)(c), Art. 25(1), Art. 32(1)(a)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.11, A.8.12, A.5.34",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "SI-19, AC-4, PT-2",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          },
+          {
+            "uuid": "760afa98-edf3-4787-951c-ee36987bc558",
+            "title": "TOM-31: Cross-storage PII and secret discovery scan log (with OCR and sample test) (pass)",
+            "description": "Evidence 'pii-secret-scan-log' reviewed 15 day(s) ago (2026-11-26, via metadata).",
+            "target": {
+              "type": "objective-id",
+              "target-id": "TOM-31_obj",
+              "status": {
+                "state": "satisfied",
+                "reason": "Evidence 'pii-secret-scan-log' reviewed 15 day(s) ago (2026-11-26, via metadata)."
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "ab3725fc-d884-4c2d-98ca-3564f327e4d5"
+              }
+            ],
+            "props": [
+              {
+                "name": "check-status",
+                "value": "pass",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "gdpr",
+                "value": "Art. 32(1)(a), Art. 32(1)(b), Art. 32(1)(d), Art. 5(1)(f)",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "iso27001",
+                "value": "A.8.12, A.5.17",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              },
+              {
+                "name": "nist80053",
+                "value": "CA-7, SI-4, IA-5, AC-4",
+                "ns": "https://example.org/ns/gdpr-tom-checks"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

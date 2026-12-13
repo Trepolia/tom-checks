@@ -1,0 +1,679 @@
+metadata:
+  title: Practice GDPR TOM Baseline
+  version: "1.0.0"
+  oscal_version: "1.1.3"
+  profile: solo-practice-macos
+  frameworks:
+    - gdpr
+    - iso27001_2022
+    - nist_800_53_r5
+
+controls:
+  # --- Automated Technical Checks (macOS Baseline) ---
+  - id: TOM-01
+    title: Full-disk encryption (FileVault)
+    category: technical
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(a)"
+    iso27001:
+      - "A.8.24"
+    nist80053:
+      - "SC-28"
+      - "SC-13"
+    type: automated
+    check: mac.check_filevault
+    pass_criterion: "fdesetup status reports 'FileVault is On.'"
+    owner: practice-owner
+
+  - id: TOM-02
+    title: Host application firewall enabled
+    category: technical
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+    iso27001:
+      - "A.8.20"
+    nist80053:
+      - "SC-7"
+    type: automated
+    check: mac.check_firewall
+    pass_criterion: "socketfilterfw --getglobalstate reports firewall enabled (state = 1)."
+    owner: practice-owner
+
+  - id: TOM-03
+    title: Operating system security updates current
+    category: technical
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 32(1)(d)"
+    iso27001:
+      - "A.8.8"
+    nist80053:
+      - "SI-2"
+      - "RA-5"
+    type: automated
+    check: mac.check_os_updates
+    pass_criterion: "softwareupdate -l reports 'No new software available.'"
+    owner: practice-owner
+
+  - id: TOM-04
+    title: Regular encrypted backups (Time Machine)
+    category: technical
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(c)"
+    iso27001:
+      - "A.8.13"
+    nist80053:
+      - "CP-9"
+    type: automated
+    check: mac.check_timemachine
+    params:
+      max_age_days: 7
+    pass_criterion: "tmutil latestbackup exists and is at most 7 days old."
+    owner: practice-owner
+
+  # --- Organisational Evidence-Freshness Checks ---
+  - id: TOM-05
+    title: Record of Processing Activities (RoPA)
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 30"
+    iso27001:
+      - "A.5.34"
+    nist80053:
+      - "PT-1"
+      - "PT-3"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: processing-register
+      max_age_days: 365
+    pass_criterion: "processing-register file exists in local evidence folder and was reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-06
+    title: Client and website Privacy Notice
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 13"
+      - "Art. 14"
+    iso27001:
+      - "A.5.34"
+    nist80053:
+      - "PT-5"
+      - "TR-1"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: privacy-notice
+      max_age_days: 365
+    pass_criterion: "privacy-notice file exists in local evidence folder and was reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-07
+    title: Data Retention and Deletion Schedule
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 5(1)(e)"
+    iso27001:
+      - "A.5.34"
+      - "A.8.10"
+    nist80053:
+      - "SI-12"
+      - "PT-2"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: retention-schedule
+      max_age_days: 365
+    pass_criterion: "retention-schedule file exists in local evidence folder and was reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-08
+    title: Processor and Sub-processor DPA Register
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 28"
+    iso27001:
+      - "A.5.20"
+    nist80053:
+      - "SA-9"
+      - "SA-4"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: processor-dpa-list
+      max_age_days: 365
+    pass_criterion: "processor-dpa-list file exists in local evidence folder and was reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-09
+    title: Personal Data Breach Log and Notification Runbook
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 33"
+      - "Art. 34"
+    iso27001:
+      - "A.5.26"
+    nist80053:
+      - "IR-6"
+      - "IR-4"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: breach-log
+      max_age_days: 365
+    pass_criterion: "breach-log file exists in local evidence folder and was reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-10
+    title: DPIA Screening and DPO Necessity Decision
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 35"
+      - "Art. 37"
+    iso27001:
+      - "A.5.34"
+    nist80053:
+      - "RA-8"
+      - "PT-1"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: dpia-dpo-decision
+      max_age_days: 365
+    pass_criterion: "dpia-dpo-decision file exists in local evidence folder and was reviewed within 365 days."
+    owner: practice-owner
+
+  # --- Manual Attestations (with Expiry) ---
+  - id: TOM-11
+    title: Multi-factor authentication on Google and critical accounts
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+    iso27001:
+      - "A.8.5"
+    nist80053:
+      - "IA-2"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 180
+    pass_criterion: "Manual attestation confirming MFA on primary accounts recorded within 180 days."
+    owner: practice-owner
+
+  - id: TOM-12
+    title: Password manager and unique credentials enforced
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+    iso27001:
+      - "A.5.17"
+    nist80053:
+      - "IA-5"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 365
+    pass_criterion: "Manual attestation confirming password manager usage recorded within 365 days."
+    owner: practice-owner
+
+  - id: TOM-13
+    title: Workstation auto-lock and physical device security
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+    iso27001:
+      - "A.7.7"
+    nist80053:
+      - "AC-11"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 365
+    pass_criterion: "Manual attestation confirming screen auto-lock and physical lock rules within 365 days."
+    owner: practice-owner
+
+  # --- Phase 2: Google Drive API Checks (Planned) ---
+  - id: TOM-14
+    title: No unintended 'anyone with the link' Google Drive shares
+    category: technical
+    phase: 2
+    enabled: false
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 5(1)(f)"
+    iso27001:
+      - "A.5.15"
+    nist80053:
+      - "AC-3"
+      - "AC-21"
+    type: automated
+    check: gdrive.check_public_links
+    pass_criterion: "Google Drive metadata scan finds 0 unintended files shared with anyoneWithLink."
+    owner: practice-owner
+
+  - id: TOM-15
+    title: No Google Drive client files past retention period
+    category: technical
+    phase: 2
+    enabled: false
+    gdpr:
+      - "Art. 5(1)(e)"
+    iso27001:
+      - "A.8.10"
+    nist80053:
+      - "SI-12"
+    type: automated
+    check: gdrive.check_retention
+    pass_criterion: "Google Drive metadata scan finds 0 client files older than configured retention limit."
+    owner: practice-owner
+
+  # --- Batch 2: Access Control, Logging, Resilience, Privacy-by-Design, AI & DLP ---
+  - id: TOM-16
+    title: Physical security of premises, safes, and equipment
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+    iso27001:
+      - "A.7.1"
+      - "A.7.2"
+      - "A.7.3"
+      - "A.7.8"
+    nist80053:
+      - "PE-2"
+      - "PE-3"
+      - "PE-5"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 365
+    pass_criterion: "Manual attestation confirming locked premises/safe storage for physical records and backup media within 365 days."
+    owner: practice-owner
+
+  - id: TOM-17
+    title: Network segregation and perimeter firewall
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+    iso27001:
+      - "A.8.20"
+      - "A.8.22"
+    nist80053:
+      - "SC-7"
+      - "AC-4"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 365
+    pass_criterion: "Manual attestation confirming router/perimeter firewall enabled and work systems segregated from guest/IoT networks within 365 days."
+    owner: practice-owner
+
+  - id: TOM-18
+    title: Individual named accounts and authorisation register
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 32(4)"
+      - "Art. 5(1)(f)"
+    iso27001:
+      - "A.5.15"
+      - "A.5.16"
+      - "A.5.18"
+    nist80053:
+      - "AC-2"
+      - "IA-2"
+      - "AC-6"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: authorisation-register
+      max_age_days: 365
+    pass_criterion: "authorisation-register file exists linking each account to 1 named person (no shared logins) and documenting access rights, reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-19
+    title: Least-privilege technical access enforcement and periodic review
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 5(1)(f)"
+      - "Art. 25(2)"
+    iso27001:
+      - "A.8.2"
+      - "A.5.15"
+      - "A.5.18"
+    nist80053:
+      - "AC-6"
+      - "AC-3"
+      - "AC-2"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 180
+    pass_criterion: "Manual attestation confirming least-privilege roles, restricted admin rights, and semi-annual permission review within 180 days."
+    owner: practice-owner
+
+  - id: TOM-20
+    title: System access and security audit logging
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 32(1)(d)"
+      - "Art. 5(2)"
+    iso27001:
+      - "A.8.15"
+      - "A.8.16"
+    nist80053:
+      - "AU-2"
+      - "AU-3"
+      - "AU-6"
+      - "AU-9"
+      - "AU-12"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 180
+    pass_criterion: "Manual attestation confirming access and authentication logfiles are enabled, protected, retained, and reviewed within 180 days."
+    owner: practice-owner
+
+  - id: TOM-21
+    title: Technical vulnerability and patch management procedure
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 32(1)(d)"
+    iso27001:
+      - "A.8.8"
+    nist80053:
+      - "RA-5"
+      - "SI-2"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: patch-management
+      max_age_days: 180
+    pass_criterion: "patch-management file exists documenting vulnerability monitoring, severity SLAs, and remediation tracking, reviewed within 180 days."
+    owner: practice-owner
+
+  - id: TOM-22
+    title: Browsers, third-party apps, and anti-malware definitions current
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 32(1)(d)"
+    iso27001:
+      - "A.8.7"
+      - "A.8.8"
+      - "A.8.19"
+    nist80053:
+      - "SI-2"
+      - "SI-3"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 90
+    pass_criterion: "Manual attestation confirming browsers, third-party apps, and virus/malware scanner signatures auto-update and are current within 90 days."
+    owner: practice-owner
+
+  - id: TOM-23
+    title: Backup restore testing and timely recovery verification
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(c)"
+      - "Art. 32(1)(d)"
+    iso27001:
+      - "A.8.13"
+      - "A.5.30"
+    nist80053:
+      - "CP-9"
+      - "CP-10"
+      - "CP-4"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: backup-restore-test
+      max_age_days: 180
+    pass_criterion: "backup-restore-test log exists proving timely restoration of personal data from backup within 180 days."
+    owner: practice-owner
+
+  - id: TOM-24
+    title: System redundancy and single-point-of-failure assessment
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 32(1)(c)"
+    iso27001:
+      - "A.8.14"
+    nist80053:
+      - "CP-2"
+      - "SI-13"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: redundancy-assessment
+      max_age_days: 365
+    pass_criterion: "redundancy-assessment file exists evaluating where double systems or failover components are required for availability, reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-25
+    title: Automated deletion of outdated personal data
+    category: technical
+    phase: 2
+    enabled: false
+    gdpr:
+      - "Art. 5(1)(e)"
+      - "Art. 25(2)"
+    iso27001:
+      - "A.8.10"
+    nist80053:
+      - "SI-12"
+      - "MP-6"
+    type: automated
+    check: TBD
+    pass_criterion: "Automated retention/lifecycle jobs enforce deletion or anonymisation of expired personal data across local, email, and cloud stores."
+    owner: practice-owner
+
+  - id: TOM-26
+    title: Encryption of personal data in transit and in cloud/portable storage
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(a)"
+    iso27001:
+      - "A.8.24"
+    nist80053:
+      - "SC-8"
+      - "SC-12"
+      - "SC-13"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 365
+    pass_criterion: "Manual attestation confirming TLS/HTTPS for data in transit and encryption of portable media and cloud exports within 365 days."
+    owner: practice-owner
+
+  - id: TOM-27
+    title: Keyed cryptographic hashing for pseudonymisation of personal data
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(a)"
+      - "Art. 25(1)"
+    iso27001:
+      - "A.8.11"
+      - "A.8.24"
+      - "A.5.34"
+    nist80053:
+      - "SI-19"
+      - "SC-13"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 365
+    pass_criterion: "Manual attestation confirming salted/keyed hashing (e.g. HMAC-SHA256) is used where identifiers are pseudonymised (or N/A scope documented) within 365 days."
+    owner: practice-owner
+
+  - id: TOM-28
+    title: Data minimisation via client-side and on-device processing
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 5(1)(c)"
+      - "Art. 25(1)"
+      - "Art. 25(2)"
+    iso27001:
+      - "A.5.34"
+      - "A.8.27"
+    nist80053:
+      - "PT-3"
+      - "SA-8"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: privacy-by-design-architecture
+      max_age_days: 365
+    pass_criterion: "privacy-by-design-architecture note exists documenting minimal server-side processing and preference for user-device execution, reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-29
+    title: AI tool, plugin, and browser extension allow-list
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 28"
+      - "Art. 25(1)"
+      - "Art. 32(1)(b)"
+    iso27001:
+      - "A.5.10"
+      - "A.5.19"
+      - "A.8.19"
+    nist80053:
+      - "CM-7"
+      - "SA-9"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: ai-tool-allowlist
+      max_age_days: 180
+    pass_criterion: "ai-tool-allowlist file exists listing approved AI tools, plugins, and browser extensions (blocking or gating unapproved tools), reviewed within 180 days."
+    owner: practice-owner
+
+  - id: TOM-30
+    title: Pseudonymisation or anonymisation of personal data before AI tool input
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 5(1)(c)"
+      - "Art. 25(1)"
+      - "Art. 32(1)(a)"
+    iso27001:
+      - "A.8.11"
+      - "A.8.12"
+      - "A.5.34"
+    nist80053:
+      - "SI-19"
+      - "AC-4"
+      - "PT-2"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 180
+    pass_criterion: "Manual attestation confirming personal data is pseudonymised or anonymised before input into any AI tool within 180 days."
+    owner: practice-owner
+
+  - id: TOM-31
+    title: Cross-storage PII and secret discovery scan log (with OCR and sample test)
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(a)"
+      - "Art. 32(1)(b)"
+      - "Art. 32(1)(d)"
+      - "Art. 5(1)(f)"
+    iso27001:
+      - "A.8.12"
+      - "A.5.17"
+    nist80053:
+      - "CA-7"
+      - "SI-4"
+      - "IA-5"
+      - "AC-4"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: pii-secret-scan-log
+      max_age_days: 90
+    pass_criterion: "pii-secret-scan-log records dated scan results across laptop, cloud drives, email attachments, notes, and code repos with OCR enabled and synthetic sample-file test verification within 90 days."
+    owner: practice-owner
+
+  - id: TOM-32
+    title: Automated cross-storage PII and secret scanner with OCR
+    category: technical
+    phase: 2
+    enabled: false
+    gdpr:
+      - "Art. 32(1)(b)"
+      - "Art. 32(1)(d)"
+      - "Art. 5(1)(f)"
+    iso27001:
+      - "A.8.12"
+      - "A.5.17"
+    nist80053:
+      - "CA-7"
+      - "SI-4"
+      - "IA-5"
+      - "AC-4"
+    type: automated
+    check: TBD
+    pass_criterion: "Automated scanner inspects laptop, cloud drives, email attachments, notes, and code repos with OCR enabled, passes synthetic sample detection tests, and records dated results."
+    owner: practice-owner

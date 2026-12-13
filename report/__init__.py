@@ -1,0 +1,1 @@
+"""HTML compliance dashboard generator."""

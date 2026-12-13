@@ -1,0 +1,10 @@
+# Local outputs and sensitive evidence
+out/
+local-evidence/
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Practice GDPR TOM Baseline</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --pass-bg: #dcfce7;
+      --pass-fg: #166534;
+      --fail-bg: #fee2e2;
+      --fail-fg: #991b1b;
+      --due-bg: #fef3c7;
+      --due-fg: #92400e;
+      --err-bg: #e2e8f0;
+      --err-fg: #334155;
+      --accent: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+    .banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.75rem; font-weight: 700; margin-top: 4px; }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .ctrl-id { font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ctrl-cat { font-size: 0.78rem; color: var(--muted); text-transform: capitalize; margin-top: 2px; }
+    .ctrl-title { font-weight: 600; }
+    .ctrl-criterion { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .col-fw { min-width: 220px; font-size: 0.82rem; }
+    .col-fw > div { margin-bottom: 4px; }
+    .fw-label {
+      display: inline-block;
+      width: 38px;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-right: 3px;
+    }
+    .tag-gdpr { background: #eff6ff; color: #1e40af; }
+    .tag-iso { background: #f3e8ff; color: #6b21a8; }
+    .tag-nist { background: #ecfeff; color: #155e75; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-fg); }
+    .badge-attestation_due { background: var(--due-bg); color: var(--due-fg); }
+    .badge-error { background: var(--err-bg); color: var(--err-fg); }
+    .ev-summary { font-size: 0.86rem; }
+    .ev-ts { font-size: 0.76rem; color: var(--muted); margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="banner">Sample Output — synthetic anonymised data for demonstration</div>
+    <header>
+      <div>
+        <h1>Practice GDPR TOM Baseline</h1>
+        <div class="meta">OSCAL v1.1.3 · Last run: 2026-12-11T10:00:00Z</div>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Compliance Score</div>
+        <div class="kpi-val">93%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Controls</div>
+        <div class="kpi-val">28</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Pass</div>
+        <div class="kpi-val" style="color: var(--pass-fg);">26</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Fail</div>
+        <div class="kpi-val" style="color: var(--fail-fg);">1</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Attestation Due</div>
+        <div class="kpi-val" style="color: var(--due-fg);">1</div>
+      </div>
+    </section>
+
+    <div class="controls-bar">
+      <button class="filter-btn active" onclick="filterRows('all', this)">All (28)</button>
+      <button class="filter-btn" onclick="filterRows('status:pass', this)">Pass (26)</button>
+      <button class="filter-btn" onclick="filterRows('status:fail', this)">Fail (1)</button>
+      <button class="filter-btn" onclick="filterRows('status:attestation_due', this)">Attestation Due (1)</button>
+      <button class="filter-btn" onclick="filterRows('category:technical', this)">Technical</button>
+      <button class="filter-btn" onclick="filterRows('category:organisational', this)">Organisational</button>
+      <button class="filter-btn" onclick="filterRows('category:attestation', this)">Attestation</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Measure &amp; Pass Criterion</th>
+            <th>Framework Mapping</th>
+            <th>Status</th>
+            <th>Evidence &amp; Timestamp</th>
+          </tr>
+        </thead>
+        <tbody id="tom-rows">
+          
+            <tr data-status="pass" data-category="technical">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-01</div>
+                <div class="ctrl-cat">technical</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Full-disk encryption (FileVault)</div>
+                <div class="ctrl-criterion">fdesetup status reports &#x27;FileVault is On.&#x27;</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(a)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.24</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SC-28</span> <span class="tag tag-nist">SC-13</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">FileVault full-disk encryption is On.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · TEST</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="technical">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-02</div>
+                <div class="ctrl-cat">technical</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Host application firewall enabled</div>
+                <div class="ctrl-criterion">socketfilterfw --getglobalstate reports firewall enabled (state = 1).</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.20</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SC-7</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">macOS Application Firewall is enabled.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · TEST</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="technical">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-03</div>
+                <div class="ctrl-cat">technical</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Operating system security updates current</div>
+                <div class="ctrl-criterion">softwareupdate -l reports &#x27;No new software available.&#x27;</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span> <span class="tag tag-gdpr">Art. 32(1)(d)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.8</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SI-2</span> <span class="tag tag-nist">RA-5</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">No pending macOS software updates.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · TEST</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="technical">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-04</div>
+                <div class="ctrl-cat">technical</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Regular encrypted backups (Time Machine)</div>
+                <div class="ctrl-criterion">tmutil latestbackup exists and is at most 7 days old.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(c)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.13</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">CP-9</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Latest Time Machine backup is 2 day(s) old (2026-12-09).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · TEST</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-05</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Record of Processing Activities (RoPA)</div>
+                <div class="ctrl-criterion">processing-register file exists in local evidence folder and was reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 30</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PT-1</span> <span class="tag tag-nist">PT-3</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;processing-register&#x27; reviewed 45 day(s) ago (2026-10-27, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-06</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Client and website Privacy Notice</div>
+                <div class="ctrl-criterion">privacy-notice file exists in local evidence folder and was reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 13</span> <span class="tag tag-gdpr">Art. 14</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PT-5</span> <span class="tag tag-nist">TR-1</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;privacy-notice&#x27; reviewed 45 day(s) ago (2026-10-27, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-07</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Data Retention and Deletion Schedule</div>
+                <div class="ctrl-criterion">retention-schedule file exists in local evidence folder and was reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 5(1)(e)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span> <span class="tag tag-iso">A.8.10</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SI-12</span> <span class="tag tag-nist">PT-2</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;retention-schedule&#x27; reviewed 120 day(s) ago (2026-08-13, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="fail" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-08</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Processor and Sub-processor DPA Register</div>
+                <div class="ctrl-criterion">processor-dpa-list file exists in local evidence folder and was reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 28</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.20</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SA-9</span> <span class="tag tag-nist">SA-4</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-fail">FAIL</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;processor-dpa-list&#x27; is stale: 390 day(s) old (last reviewed 2025-11-16, limit 365 days).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-09</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Personal Data Breach Log and Notification Runbook</div>
+                <div class="ctrl-criterion">breach-log file exists in local evidence folder and was reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 33</span> <span class="tag tag-gdpr">Art. 34</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.26</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">IR-6</span> <span class="tag tag-nist">IR-4</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;breach-log&#x27; reviewed 30 day(s) ago (2026-11-11, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-10</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">DPIA Screening and DPO Necessity Decision</div>
+                <div class="ctrl-criterion">dpia-dpo-decision file exists in local evidence folder and was reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 35</span> <span class="tag tag-gdpr">Art. 37</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">RA-8</span> <span class="tag tag-nist">PT-1</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;dpia-dpo-decision&#x27; reviewed 90 day(s) ago (2026-09-12, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="attestation_due" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-11</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Multi-factor authentication on Google and critical accounts</div>
+                <div class="ctrl-criterion">Manual attestation confirming MFA on primary accounts recorded within 180 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.5</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">IA-2</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-attestation_due">ATTESTATION DUE</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attestation expired: 210 day(s) old (attested 2026-05-15, limit 180 days).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-12</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Password manager and unique credentials enforced</div>
+                <div class="ctrl-criterion">Manual attestation confirming password manager usage recorded within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.17</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">IA-5</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 60 day(s) ago (2026-10-12): Password manager vault audit.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-13</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Workstation auto-lock and physical device security</div>
+                <div class="ctrl-criterion">Manual attestation confirming screen auto-lock and physical lock rules within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.7.7</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">AC-11</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 60 day(s) ago (2026-10-12): Screen lock timeout &lt;= 5 min verified.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-16</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Physical security of premises, safes, and equipment</div>
+                <div class="ctrl-criterion">Manual attestation confirming locked premises/safe storage for physical records and backup media within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.7.1</span> <span class="tag tag-iso">A.7.2</span> <span class="tag tag-iso">A.7.3</span> <span class="tag tag-iso">A.7.8</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PE-2</span> <span class="tag tag-nist">PE-3</span> <span class="tag tag-nist">PE-5</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 60 day(s) ago (2026-10-12): Locked office &amp; backup drive safe verified.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-17</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Network segregation and perimeter firewall</div>
+                <div class="ctrl-criterion">Manual attestation confirming router/perimeter firewall enabled and work systems segregated from guest/IoT networks within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.20</span> <span class="tag tag-iso">A.8.22</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SC-7</span> <span class="tag tag-nist">AC-4</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 60 day(s) ago (2026-10-12): Router firewall and guest VLAN segregation verified.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-18</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Individual named accounts and authorisation register</div>
+                <div class="ctrl-criterion">authorisation-register file exists linking each account to 1 named person (no shared logins) and documenting access rights, reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span> <span class="tag tag-gdpr">Art. 32(4)</span> <span class="tag tag-gdpr">Art. 5(1)(f)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.15</span> <span class="tag tag-iso">A.5.16</span> <span class="tag tag-iso">A.5.18</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">AC-2</span> <span class="tag tag-nist">IA-2</span> <span class="tag tag-nist">AC-6</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;authorisation-register&#x27; reviewed 30 day(s) ago (2026-11-11, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-19</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Least-privilege technical access enforcement and periodic review</div>
+                <div class="ctrl-criterion">Manual attestation confirming least-privilege roles, restricted admin rights, and semi-annual permission review within 180 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span> <span class="tag tag-gdpr">Art. 5(1)(f)</span> <span class="tag tag-gdpr">Art. 25(2)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.2</span> <span class="tag tag-iso">A.5.15</span> <span class="tag tag-iso">A.5.18</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">AC-6</span> <span class="tag tag-nist">AC-3</span> <span class="tag tag-nist">AC-2</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 45 day(s) ago (2026-10-27): Least-privilege roles &amp; semi-annual access review.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-20</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">System access and security audit logging</div>
+                <div class="ctrl-criterion">Manual attestation confirming access and authentication logfiles are enabled, protected, retained, and reviewed within 180 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span> <span class="tag tag-gdpr">Art. 32(1)(d)</span> <span class="tag tag-gdpr">Art. 5(2)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.15</span> <span class="tag tag-iso">A.8.16</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">AU-2</span> <span class="tag tag-nist">AU-3</span> <span class="tag tag-nist">AU-6</span> <span class="tag tag-nist">AU-9</span> <span class="tag tag-nist">AU-12</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 45 day(s) ago (2026-10-27): System access and authentication logfiles verified.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-21</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Technical vulnerability and patch management procedure</div>
+                <div class="ctrl-criterion">patch-management file exists documenting vulnerability monitoring, severity SLAs, and remediation tracking, reviewed within 180 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span> <span class="tag tag-gdpr">Art. 32(1)(d)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.8</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">RA-5</span> <span class="tag tag-nist">SI-2</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;patch-management&#x27; reviewed 45 day(s) ago (2026-10-27, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-22</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Browsers, third-party apps, and anti-malware definitions current</div>
+                <div class="ctrl-criterion">Manual attestation confirming browsers, third-party apps, and virus/malware scanner signatures auto-update and are current within 90 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span> <span class="tag tag-gdpr">Art. 32(1)(d)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.7</span> <span class="tag tag-iso">A.8.8</span> <span class="tag tag-iso">A.8.19</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SI-2</span> <span class="tag tag-nist">SI-3</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 20 day(s) ago (2026-11-21): Browsers, apps, and XProtect signatures current.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-23</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Backup restore testing and timely recovery verification</div>
+                <div class="ctrl-criterion">backup-restore-test log exists proving timely restoration of personal data from backup within 180 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(c)</span> <span class="tag tag-gdpr">Art. 32(1)(d)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.13</span> <span class="tag tag-iso">A.5.30</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">CP-9</span> <span class="tag tag-nist">CP-10</span> <span class="tag tag-nist">CP-4</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;backup-restore-test&#x27; reviewed 40 day(s) ago (2026-11-01, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-24</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">System redundancy and single-point-of-failure assessment</div>
+                <div class="ctrl-criterion">redundancy-assessment file exists evaluating where double systems or failover components are required for availability, reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span> <span class="tag tag-gdpr">Art. 32(1)(c)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.14</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">CP-2</span> <span class="tag tag-nist">SI-13</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;redundancy-assessment&#x27; reviewed 90 day(s) ago (2026-09-12, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-26</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Encryption of personal data in transit and in cloud/portable storage</div>
+                <div class="ctrl-criterion">Manual attestation confirming TLS/HTTPS for data in transit and encryption of portable media and cloud exports within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(a)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.24</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SC-8</span> <span class="tag tag-nist">SC-12</span> <span class="tag tag-nist">SC-13</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 60 day(s) ago (2026-10-12): TLS/HTTPS and encrypted archive transfers verified.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-27</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Keyed cryptographic hashing for pseudonymisation of personal data</div>
+                <div class="ctrl-criterion">Manual attestation confirming salted/keyed hashing (e.g. HMAC-SHA256) is used where identifiers are pseudonymised (or N/A scope documented) within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(a)</span> <span class="tag tag-gdpr">Art. 25(1)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.11</span> <span class="tag tag-iso">A.8.24</span> <span class="tag tag-iso">A.5.34</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SI-19</span> <span class="tag tag-nist">SC-13</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 60 day(s) ago (2026-10-12): Keyed HMAC-SHA256 pseudonymisation policy verified.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-28</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Data minimisation via client-side and on-device processing</div>
+                <div class="ctrl-criterion">privacy-by-design-architecture note exists documenting minimal server-side processing and preference for user-device execution, reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 5(1)(c)</span> <span class="tag tag-gdpr">Art. 25(1)</span> <span class="tag tag-gdpr">Art. 25(2)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span> <span class="tag tag-iso">A.8.27</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PT-3</span> <span class="tag tag-nist">SA-8</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;privacy-by-design-architecture&#x27; reviewed 90 day(s) ago (2026-09-12, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-29</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">AI tool, plugin, and browser extension allow-list</div>
+                <div class="ctrl-criterion">ai-tool-allowlist file exists listing approved AI tools, plugins, and browser extensions (blocking or gating unapproved tools), reviewed within 180 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 28</span> <span class="tag tag-gdpr">Art. 25(1)</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.10</span> <span class="tag tag-iso">A.5.19</span> <span class="tag tag-iso">A.8.19</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">CM-7</span> <span class="tag tag-nist">SA-9</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;ai-tool-allowlist&#x27; reviewed 30 day(s) ago (2026-11-11, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-30</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Pseudonymisation or anonymisation of personal data before AI tool input</div>
+                <div class="ctrl-criterion">Manual attestation confirming personal data is pseudonymised or anonymised before input into any AI tool within 180 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 5(1)(c)</span> <span class="tag tag-gdpr">Art. 25(1)</span> <span class="tag tag-gdpr">Art. 32(1)(a)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.11</span> <span class="tag tag-iso">A.8.12</span> <span class="tag tag-iso">A.5.34</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SI-19</span> <span class="tag tag-nist">AC-4</span> <span class="tag tag-nist">PT-2</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 30 day(s) ago (2026-11-11): Pre-AI PII pseudonymisation/anonymisation verified.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-31</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Cross-storage PII and secret discovery scan log (with OCR and sample test)</div>
+                <div class="ctrl-criterion">pii-secret-scan-log records dated scan results across laptop, cloud drives, email attachments, notes, and code repos with OCR enabled and synthetic sample-file test verification within 90 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(a)</span> <span class="tag tag-gdpr">Art. 32(1)(b)</span> <span class="tag tag-gdpr">Art. 32(1)(d)</span> <span class="tag tag-gdpr">Art. 5(1)(f)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.12</span> <span class="tag tag-iso">A.5.17</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">CA-7</span> <span class="tag tag-nist">SI-4</span> <span class="tag tag-nist">IA-5</span> <span class="tag tag-nist">AC-4</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;pii-secret-scan-log&#x27; reviewed 15 day(s) ago (2026-11-26, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    function filterRows(criteria, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#tom-rows tr').forEach(row => {
+        if (criteria === 'all') {
+          row.style.display = '';
+          return;
+        }
+        const [kind, val] = criteria.split(':');
+        row.style.display = row.dataset[kind] === val ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
