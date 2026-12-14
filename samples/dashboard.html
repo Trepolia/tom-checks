@@ -162,16 +162,16 @@
     <section class="kpis">
       <div class="kpi kpi-score">
         <div class="kpi-label">Compliance Score</div>
-        <div class="kpi-val">93%</div>
-        <div class="meter" role="img" aria-label="93% of controls pass"><span style="width:93%"></span></div>
+        <div class="kpi-val">91%</div>
+        <div class="meter" role="img" aria-label="91% of controls pass"><span style="width:91%"></span></div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Total Controls</div>
-        <div class="kpi-val">28</div>
+        <div class="kpi-val">33</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Pass</div>
-        <div class="kpi-val">26</div>
+        <div class="kpi-val">30</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Fail</div>
@@ -179,15 +179,15 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">Attestation Due</div>
-        <div class="kpi-val">1</div>
+        <div class="kpi-val">2</div>
       </div>
     </section>
 
     <div class="controls-bar">
-      <button class="filter-btn active" onclick="filterRows('all', this)">All (28)</button>
-      <button class="filter-btn" onclick="filterRows('status:pass', this)">Pass (26)</button>
+      <button class="filter-btn active" onclick="filterRows('all', this)">All (33)</button>
+      <button class="filter-btn" onclick="filterRows('status:pass', this)">Pass (30)</button>
       <button class="filter-btn" onclick="filterRows('status:fail', this)">Fail (1)</button>
-      <button class="filter-btn" onclick="filterRows('status:attestation_due', this)">Attestation Due (1)</button>
+      <button class="filter-btn" onclick="filterRows('status:attestation_due', this)">Attestation Due (2)</button>
       <button class="filter-btn" onclick="filterRows('category:technical', this)">Technical</button>
       <button class="filter-btn" onclick="filterRows('category:organisational', this)">Organisational</button>
       <button class="filter-btn" onclick="filterRows('category:attestation', this)">Attestation</button>
@@ -333,7 +333,7 @@
               <td class="col-fw">
                 <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 13</span> <span class="tag tag-gdpr">Art. 14</span></div>
                 <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span></div>
-                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PT-5</span> <span class="tag tag-nist">TR-1</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PT-5</span></div>
               </td>
               <td class="col-status">
                 <span class="badge badge-pass">PASS</span>
@@ -847,6 +847,121 @@
               <td class="col-evidence">
                 <div class="ev-summary">Evidence &#x27;pii-secret-scan-log&#x27; reviewed 15 day(s) ago (2026-11-26, via metadata).</div>
                 <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-33</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Data subject request procedure and log</div>
+                <div class="ctrl-criterion">dsr-log file (procedure + request log with one-month deadline) exists in local evidence folder and was reviewed within 365 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 12</span> <span class="tag tag-gdpr">Art. 15-22</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PM-26</span> <span class="tag tag-nist">SI-18</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;dsr-log&#x27; reviewed 30 day(s) ago (2026-11-11, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="organisational">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-34</div>
+                <div class="ctrl-cat">organisational</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Proof of consent for newsletter and marketing</div>
+                <div class="ctrl-criterion">consent-records file (double opt-in setting, export location, withdrawal handling) exists and was reviewed within 180 days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 7(1)</span> <span class="tag tag-gdpr">Art. 6(1)(a)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PT-4</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Evidence &#x27;consent-records&#x27; reviewed 60 day(s) ago (2026-10-12, via metadata).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · EXAMINE</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="technical">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-35</div>
+                <div class="ctrl-cat">technical</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Website served over trusted TLS</div>
+                <div class="ctrl-criterion">Website (params.host or TOM_SITE_HOST) presents a trusted certificate over TLS 1.2+ valid for at least 14 more days.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 32(1)(a)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.24</span> <span class="tag tag-iso">A.8.20</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SC-8</span> <span class="tag tag-nist">SC-23</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Website serves a trusted certificate over TLSv1.3, valid 71 more day(s).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · TEST</div>
+              </td>
+            </tr>
+
+            <tr data-status="pass" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-36</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Cookie consent and privacy-friendly website defaults</div>
+                <div class="ctrl-criterion">Manual attestation within 180 days: no non-essential cookies or analytics before consent (Telecommunicatiewet art. 11.7a) and no pre-ticked consent boxes.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 25(2)</span> <span class="tag tag-gdpr">Art. 7</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.5.34</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">PT-4</span> <span class="tag tag-nist">PT-5</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-pass">PASS</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attested 45 day(s) ago (2026-10-27): No analytics cookies before consent; no pre-ticked boxes.</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
+              </td>
+            </tr>
+
+            <tr data-status="attestation_due" data-category="attestation">
+              <td class="col-id">
+                <div class="ctrl-id">TOM-37</div>
+                <div class="ctrl-cat">attestation</div>
+              </td>
+              <td>
+                <div class="ctrl-title">Feedback form review and 12-month deletion</div>
+                <div class="ctrl-criterion">Manual attestation within 90 days: feedback entries reviewed, entries with personal or client data removed, entries older than 12 months deleted.</div>
+              </td>
+              <td class="col-fw">
+                <div><span class="fw-label">GDPR</span> <span class="tag tag-gdpr">Art. 5(1)(c)</span> <span class="tag tag-gdpr">Art. 5(1)(e)</span></div>
+                <div><span class="fw-label">ISO</span> <span class="tag tag-iso">A.8.10</span></div>
+                <div><span class="fw-label">NIST</span> <span class="tag tag-nist">SI-12</span></div>
+              </td>
+              <td class="col-status">
+                <span class="badge badge-attestation_due">ATTESTATION DUE</span>
+              </td>
+              <td class="col-evidence">
+                <div class="ev-summary">Attestation expired: 101 day(s) old (attested 2026-09-01, limit 90 days).</div>
+                <div class="ev-ts">2026-12-11T10:00:00Z · INTERVIEW</div>
               </td>
             </tr>
         </tbody>

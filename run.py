@@ -11,12 +11,13 @@ from typing import Any, Optional
 
 import yaml
 
-from checks import CheckResult, attestation, evidence, gdrive, mac, utc_now_iso
+from checks import CheckResult, attestation, evidence, gdrive, mac, notion, utc_now_iso, web
 from oscal.exporter import build_oscal_assessment_results
 from report.dashboard import render_dashboard_html
 
 ROOT_DIR = Path(__file__).resolve().parent
 DEFAULT_CATALOG = ROOT_DIR / "controls" / "tom-catalog.yaml"
+PROFILES_DIR = ROOT_DIR / "controls" / "profiles"
 
 
 def load_catalog(catalog_path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -25,10 +26,59 @@ def load_catalog(catalog_path: Path) -> tuple[dict[str, Any], list[dict[str, Any
     return data.get("metadata", {}), data.get("controls", [])
 
 
+def load_profile(profile_arg: str) -> dict[str, Any]:
+    """Load a profile by name (controls/profiles/<name>.yaml) or by file path."""
+    candidate = Path(profile_arg).expanduser()
+    if not candidate.is_file():
+        candidate = PROFILES_DIR / f"{profile_arg}.yaml"
+    if not candidate.is_file():
+        raise SystemExit(f"Profile not found: {profile_arg}")
+    data = yaml.safe_load(candidate.read_text(encoding="utf-8")) or {}
+    if not isinstance(data.get("include"), list) or not data["include"]:
+        raise SystemExit(f"Profile '{profile_arg}' has no 'include' list.")
+    return data
+
+
+def apply_profile(
+    meta: dict[str, Any],
+    controls: list[dict[str, Any]],
+    profile: dict[str, Any],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Keep only the profile's controls (catalog order) and relabel metadata.
+
+    A profile selects controls; it cannot switch on a control the catalog
+    disables, because disabled controls have no working check yet.
+    """
+    wanted = [str(cid) for cid in profile["include"]]
+    known = {str(c.get("id")) for c in controls}
+    unknown = sorted(set(wanted) - known)
+    if unknown:
+        raise SystemExit(f"Profile lists unknown control IDs: {', '.join(unknown)}")
+    overrides = profile.get("overrides") or {}
+    selected = []
+    for ctrl in controls:
+        cid = str(ctrl.get("id"))
+        if cid not in set(wanted):
+            continue
+        override = overrides.get(cid) or {}
+        if override.get("params"):
+            ctrl = dict(ctrl)
+            ctrl["params"] = {**(ctrl.get("params") or {}), **override["params"]}
+        selected.append(ctrl)
+    new_meta = dict(meta)
+    new_meta["profile"] = profile.get("profile", new_meta.get("profile"))
+    if profile.get("title"):
+        new_meta["title"] = profile["title"]
+    if profile.get("version"):
+        new_meta["version"] = profile["version"]
+    return new_meta, selected
+
+
 def evaluate_control(
     control: dict[str, Any],
     evidence_dir: Optional[Path],
     attestations: dict[str, dict[str, Any]],
+    notion_config: Optional[dict[str, Any]] = None,
 ) -> CheckResult:
     """Dispatch a single catalog control to its check function."""
     check_name = control.get("check", "")
@@ -43,6 +93,14 @@ def evaluate_control(
     if check_name == "mac.check_timemachine":
         return mac.check_timemachine(max_age_days=int(params.get("max_age_days", 7)))
     if check_name == "evidence.check_evidence_freshness":
+        page_id = notion.page_for_stem(notion_config or {}, str(params["stem"]))
+        if page_id:
+            return notion.check_page_freshness(
+                page_id=page_id,
+                stem=str(params["stem"]),
+                max_age_days=int(params.get("max_age_days", 365)),
+                config=notion_config,
+            )
         return evidence.check_evidence_freshness(
             evidence_dir=evidence_dir,
             stem=str(params["stem"]),
@@ -53,6 +111,11 @@ def evaluate_control(
             control_id=str(control["id"]),
             attestations=attestations,
             max_age_days=int(params.get("max_age_days", 365)),
+        )
+    if check_name == "web.check_site_tls":
+        return web.check_site_tls(
+            host=params.get("host"),
+            min_days_valid=int(params.get("min_days_valid", 14)),
         )
     if check_name == "gdrive.check_public_links":
         return gdrive.check_public_links()
@@ -234,6 +297,36 @@ def build_sample_evaluations(
             timestamp=ref_time,
             summary="Attested 30 day(s) ago (2026-11-11): Pre-AI PII pseudonymisation/anonymisation verified.",
         ),
+        "TOM-33": CheckResult(
+            status="pass",
+            method="EXAMINE",
+            timestamp=ref_time,
+            summary="Evidence 'dsr-log' reviewed 30 day(s) ago (2026-11-11, via metadata).",
+        ),
+        "TOM-34": CheckResult(
+            status="pass",
+            method="EXAMINE",
+            timestamp=ref_time,
+            summary="Evidence 'consent-records' reviewed 60 day(s) ago (2026-10-12, via metadata).",
+        ),
+        "TOM-35": CheckResult(
+            status="pass",
+            method="TEST",
+            timestamp=ref_time,
+            summary="Website serves a trusted certificate over TLSv1.3, valid 71 more day(s).",
+        ),
+        "TOM-36": CheckResult(
+            status="pass",
+            method="INTERVIEW",
+            timestamp=ref_time,
+            summary="Attested 45 day(s) ago (2026-10-27): No analytics cookies before consent; no pre-ticked boxes.",
+        ),
+        "TOM-37": CheckResult(
+            status="attestation_due",
+            method="INTERVIEW",
+            timestamp=ref_time,
+            summary="Attestation expired: 101 day(s) old (attested 2026-09-01, limit 90 days).",
+        ),
         "TOM-31": CheckResult(
             status="pass",
             method="EXAMINE",
@@ -281,6 +374,12 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         help="Path to TOM YAML catalog (default: controls/tom-catalog.yaml).",
     )
     parser.add_argument(
+        "--profile",
+        default=None,
+        help="Assess only a profile's controls: a name in controls/profiles/ "
+        "(e.g. trepolia-minimum) or a path to a profile YAML.",
+    )
+    parser.add_argument(
         "--evidence-dir",
         default=None,
         help="Path to local evidence directory (or set TOM_EVIDENCE_DIR).",
@@ -313,6 +412,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
 def main(argv: Optional[list[str]] = None) -> int:
     args = parse_args(argv)
     meta, controls = load_catalog(args.catalog)
+    if args.profile:
+        meta, controls = apply_profile(meta, controls, load_profile(args.profile))
 
     if args.sample:
         run_ts = "2026-12-11T10:00:00Z"
@@ -326,12 +427,13 @@ def main(argv: Optional[list[str]] = None) -> int:
             evidence_dir / "attestations.yaml" if evidence_dir else None
         )
         attestations_data = attestation.load_attestations(att_path)
+        notion_config = notion.load_config(evidence_dir)
 
         evaluations = []
         for ctrl in controls:
             if not ctrl.get("enabled", True):
                 continue
-            result = evaluate_control(ctrl, evidence_dir, attestations_data)
+            result = evaluate_control(ctrl, evidence_dir, attestations_data, notion_config)
             evaluations.append((ctrl, result))
 
     out_dir.mkdir(parents=True, exist_ok=True)

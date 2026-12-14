@@ -1,0 +1,17 @@
+# Copy to <evidence folder>/notion-evidence.yaml (never into the repository).
+# Each stem listed here is checked in Notion; stems not listed fall back to
+# local files in the evidence folder. Paste a page link or a page ID.
+notion:
+  review_property: Last reviewed   # date property on each evidence page
+  status_property: Status          # status/select; "Template" always fails
+  pages:
+    processing-register: <link to Trepolia's own filled-in RoPA page>
+    privacy-notice: <link>
+    retention-schedule: <link>
+    processor-dpa-list: <link>
+    breach-log: <link>
+    dpia-dpo-decision: <link>
+    backup-restore-test: <link>
+    ai-tool-allowlist: <link>
+    dsr-log: <link>
+    consent-records: <link>

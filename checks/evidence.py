@@ -61,6 +61,18 @@ def _read_frontmatter_or_yaml(path: Path) -> Optional[dict]:
     return None
 
 
+def _is_unfilled_template(path: Path) -> bool:
+    """True if Markdown/YAML metadata still marks the file as a template.
+
+    Starter templates carry `status: template` so that copying them into the
+    evidence folder cannot make a control pass before the content is written.
+    """
+    if path.suffix.lower() not in (".md", ".yaml", ".yml"):
+        return False
+    raw = _read_frontmatter_or_yaml(path)
+    return bool(raw) and str(raw.get("status", "")).strip().lower() == "template"
+
+
 def _coerce_date(value: object) -> Optional[date]:
     """Convert a YAML date or ISO string into a datetime.date."""
     if isinstance(value, datetime):
@@ -95,6 +107,17 @@ def check_evidence_freshness(
             status="fail",
             method="EXAMINE",
             summary=f"Missing evidence file for '{stem}'.",
+        )
+
+    if _is_unfilled_template(matched):
+        return CheckResult(
+            status="fail",
+            method="EXAMINE",
+            summary=(
+                f"Evidence '{stem}' is still an unfilled template "
+                "(remove 'status: template' once completed)."
+            ),
+            details={"stem": stem},
         )
 
     review_date, source = _parse_review_date(matched)
