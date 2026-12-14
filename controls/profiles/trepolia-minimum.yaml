@@ -1,0 +1,27 @@
+# Minimum TOM baseline for Trepolia: a one-person consulting practice in the
+# Netherlands (macOS laptop, Google account, AI assistants), before and during
+# its first client engagements. Rationale per control: docs/trepolia-minimum.md
+profile: trepolia-minimum
+title: Trepolia Minimum GDPR TOM Baseline
+version: "1.0.0"
+
+include:
+  # Technical baseline on the work laptop (automated)
+  - TOM-01  # Full-disk encryption
+  - TOM-02  # Host firewall
+  - TOM-03  # OS security updates
+  - TOM-04  # Recent backup
+  # Accountability documents (evidence freshness)
+  - TOM-05  # Record of processing activities
+  - TOM-06  # Privacy notice
+  - TOM-07  # Retention and deletion schedule
+  - TOM-08  # Processor and DPA register
+  - TOM-09  # Breach log and runbook
+  - TOM-10  # DPIA screening and DPO decision
+  - TOM-23  # Backup restore test
+  - TOM-29  # AI tool and extension allow-list
+  # Account and device hygiene (manual attestation)
+  - TOM-11  # MFA on Google and critical accounts
+  - TOM-12  # Password manager, unique credentials
+  - TOM-13  # Auto-lock and device security
+  - TOM-30  # No raw personal data into AI tools

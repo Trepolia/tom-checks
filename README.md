@@ -132,6 +132,37 @@ This writes synthetic, anonymised outputs to [`samples/assessment-results.json`]
 
 ---
 
+## Profiles: assess a subset of the catalog
+
+A profile lists the control IDs that apply to one organisation. The first one is
+`controls/profiles/trepolia-minimum.yaml`, the 16-control minimum for a solo
+consulting practice; the reasoning and the triggers for adding controls are in
+[`docs/trepolia-minimum.md`](docs/trepolia-minimum.md).
+
+```bash
+python3 run.py --profile trepolia-minimum            # or --profile path/to/profile.yaml
+```
+
+Starter evidence files are in `templates/evidence/`. Each carries
+`status: template`, and a file with that flag always fails its check, so copying
+a template cannot turn a control green before the content is written.
+
+## Weekly automated run on macOS
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+scripts/install-schedule.sh --evidence-dir ~/Documents/gdpr-evidence   # Mondays 09:00
+launchctl kickstart gui/$(id -u)/nl.trepolia.tom-checks                # run once now
+```
+
+The installer writes `~/.config/tom-checks/config.env`, copies the starter
+templates into the evidence folder (it never overwrites existing files), and
+registers a launchd job. Each run writes `out/dashboard.html`, keeps a dated
+OSCAL file in `out/history/`, and shows a macOS notification. Remove it with
+`scripts/install-schedule.sh --uninstall`.
+
+---
+
 ## Running Tests
 
 ```bash

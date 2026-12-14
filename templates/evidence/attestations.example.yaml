@@ -1,0 +1,16 @@
+# Copy to <evidence folder>/attestations.yaml and set a real date only after
+# you have checked the measure yourself. A missing or expired record shows as
+# "attestation due" in the dashboard.
+attestations:
+  TOM-11:
+    attested_date: YYYY-MM-DD
+    method: 2-step verification on Google, bank, domain registrar and password manager
+  TOM-12:
+    attested_date: YYYY-MM-DD
+    method: Password manager in use; no reused passwords in its security report
+  TOM-13:
+    attested_date: YYYY-MM-DD
+    method: Screen lock <= 5 min with password; laptop never left unlocked in public
+  TOM-30:
+    attested_date: YYYY-MM-DD
+    method: Personal data removed or pseudonymised before pasting into AI tools

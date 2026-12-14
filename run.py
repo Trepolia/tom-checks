@@ -17,12 +17,51 @@ from report.dashboard import render_dashboard_html
 
 ROOT_DIR = Path(__file__).resolve().parent
 DEFAULT_CATALOG = ROOT_DIR / "controls" / "tom-catalog.yaml"
+PROFILES_DIR = ROOT_DIR / "controls" / "profiles"
 
 
 def load_catalog(catalog_path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Load catalog metadata and control definitions from YAML."""
     data = yaml.safe_load(catalog_path.read_text(encoding="utf-8")) or {}
     return data.get("metadata", {}), data.get("controls", [])
+
+
+def load_profile(profile_arg: str) -> dict[str, Any]:
+    """Load a profile by name (controls/profiles/<name>.yaml) or by file path."""
+    candidate = Path(profile_arg).expanduser()
+    if not candidate.is_file():
+        candidate = PROFILES_DIR / f"{profile_arg}.yaml"
+    if not candidate.is_file():
+        raise SystemExit(f"Profile not found: {profile_arg}")
+    data = yaml.safe_load(candidate.read_text(encoding="utf-8")) or {}
+    if not isinstance(data.get("include"), list) or not data["include"]:
+        raise SystemExit(f"Profile '{profile_arg}' has no 'include' list.")
+    return data
+
+
+def apply_profile(
+    meta: dict[str, Any],
+    controls: list[dict[str, Any]],
+    profile: dict[str, Any],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Keep only the profile's controls (catalog order) and relabel metadata.
+
+    A profile selects controls; it cannot switch on a control the catalog
+    disables, because disabled controls have no working check yet.
+    """
+    wanted = [str(cid) for cid in profile["include"]]
+    known = {str(c.get("id")) for c in controls}
+    unknown = sorted(set(wanted) - known)
+    if unknown:
+        raise SystemExit(f"Profile lists unknown control IDs: {', '.join(unknown)}")
+    selected = [c for c in controls if str(c.get("id")) in set(wanted)]
+    new_meta = dict(meta)
+    new_meta["profile"] = profile.get("profile", new_meta.get("profile"))
+    if profile.get("title"):
+        new_meta["title"] = profile["title"]
+    if profile.get("version"):
+        new_meta["version"] = profile["version"]
+    return new_meta, selected
 
 
 def evaluate_control(
@@ -281,6 +320,12 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         help="Path to TOM YAML catalog (default: controls/tom-catalog.yaml).",
     )
     parser.add_argument(
+        "--profile",
+        default=None,
+        help="Assess only a profile's controls: a name in controls/profiles/ "
+        "(e.g. trepolia-minimum) or a path to a profile YAML.",
+    )
+    parser.add_argument(
         "--evidence-dir",
         default=None,
         help="Path to local evidence directory (or set TOM_EVIDENCE_DIR).",
@@ -313,6 +358,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
 def main(argv: Optional[list[str]] = None) -> int:
     args = parse_args(argv)
     meta, controls = load_catalog(args.catalog)
+    if args.profile:
+        meta, controls = apply_profile(meta, controls, load_profile(args.profile))
 
     if args.sample:
         run_ts = "2026-12-11T10:00:00Z"
