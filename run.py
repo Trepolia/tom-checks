@@ -11,7 +11,7 @@ from typing import Any, Optional
 
 import yaml
 
-from checks import CheckResult, attestation, evidence, gdrive, mac, utc_now_iso
+from checks import CheckResult, attestation, evidence, gdrive, mac, utc_now_iso, web
 from oscal.exporter import build_oscal_assessment_results
 from report.dashboard import render_dashboard_html
 
@@ -54,7 +54,17 @@ def apply_profile(
     unknown = sorted(set(wanted) - known)
     if unknown:
         raise SystemExit(f"Profile lists unknown control IDs: {', '.join(unknown)}")
-    selected = [c for c in controls if str(c.get("id")) in set(wanted)]
+    overrides = profile.get("overrides") or {}
+    selected = []
+    for ctrl in controls:
+        cid = str(ctrl.get("id"))
+        if cid not in set(wanted):
+            continue
+        override = overrides.get(cid) or {}
+        if override.get("params"):
+            ctrl = dict(ctrl)
+            ctrl["params"] = {**(ctrl.get("params") or {}), **override["params"]}
+        selected.append(ctrl)
     new_meta = dict(meta)
     new_meta["profile"] = profile.get("profile", new_meta.get("profile"))
     if profile.get("title"):
@@ -92,6 +102,11 @@ def evaluate_control(
             control_id=str(control["id"]),
             attestations=attestations,
             max_age_days=int(params.get("max_age_days", 365)),
+        )
+    if check_name == "web.check_site_tls":
+        return web.check_site_tls(
+            host=params.get("host"),
+            min_days_valid=int(params.get("min_days_valid", 14)),
         )
     if check_name == "gdrive.check_public_links":
         return gdrive.check_public_links()
@@ -272,6 +287,36 @@ def build_sample_evaluations(
             method="INTERVIEW",
             timestamp=ref_time,
             summary="Attested 30 day(s) ago (2026-11-11): Pre-AI PII pseudonymisation/anonymisation verified.",
+        ),
+        "TOM-33": CheckResult(
+            status="pass",
+            method="EXAMINE",
+            timestamp=ref_time,
+            summary="Evidence 'dsr-log' reviewed 30 day(s) ago (2026-11-11, via metadata).",
+        ),
+        "TOM-34": CheckResult(
+            status="pass",
+            method="EXAMINE",
+            timestamp=ref_time,
+            summary="Evidence 'consent-records' reviewed 60 day(s) ago (2026-10-12, via metadata).",
+        ),
+        "TOM-35": CheckResult(
+            status="pass",
+            method="TEST",
+            timestamp=ref_time,
+            summary="Website serves a trusted certificate over TLSv1.3, valid 71 more day(s).",
+        ),
+        "TOM-36": CheckResult(
+            status="pass",
+            method="INTERVIEW",
+            timestamp=ref_time,
+            summary="Attested 45 day(s) ago (2026-10-27): No analytics cookies before consent; no pre-ticked boxes.",
+        ),
+        "TOM-37": CheckResult(
+            status="attestation_due",
+            method="INTERVIEW",
+            timestamp=ref_time,
+            summary="Attestation expired: 101 day(s) old (attested 2026-09-01, limit 90 days).",
         ),
         "TOM-31": CheckResult(
             status="pass",

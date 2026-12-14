@@ -8,6 +8,7 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CONFIG_FILE="${TOM_CHECKS_CONFIG:-$HOME/.config/tom-checks/config.env}"
 # shellcheck disable=SC1090
 [ -f "$CONFIG_FILE" ] && . "$CONFIG_FILE"
+export TOM_SITE_HOST="${TOM_SITE_HOST:-}"
 
 PROFILE="${TOM_PROFILE:-trepolia-minimum}"
 PYTHON="$REPO_DIR/.venv/bin/python3"

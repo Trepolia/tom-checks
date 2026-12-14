@@ -27,6 +27,15 @@ class TestProfiles(unittest.TestCase):
         # Catalog order is kept, so reports read the same as the full baseline.
         self.assertEqual(ids, sorted(ids))
 
+    def test_profile_overrides_merge_params(self) -> None:
+        profile = {"include": ["TOM-35"], "overrides": {"TOM-35": {"params": {"host": "example.org"}}}}
+        _, selected = run.apply_profile(self.meta, self.controls, profile)
+        self.assertEqual(selected[0]["params"]["host"], "example.org")
+        self.assertEqual(selected[0]["params"]["min_days_valid"], 14)
+        # The catalog itself is not modified.
+        cat = next(c for c in self.controls if c["id"] == "TOM-35")
+        self.assertNotIn("host", cat["params"])
+
     def test_unknown_control_id_is_rejected(self) -> None:
         with self.assertRaises(SystemExit):
             run.apply_profile(self.meta, self.controls, {"include": ["TOM-99"]})

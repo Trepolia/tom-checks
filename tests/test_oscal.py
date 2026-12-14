@@ -17,8 +17,8 @@ class TestOscalAndRunner(unittest.TestCase):
         meta, controls = run.load_catalog(run.DEFAULT_CATALOG)
         self.assertEqual(meta["oscal_version"], "1.1.3")
         enabled = [c for c in controls if c.get("enabled", True)]
-        self.assertEqual(len(controls), 32)
-        self.assertEqual(len(enabled), 28)
+        self.assertEqual(len(controls), 37)
+        self.assertEqual(len(enabled), 33)
         for ctrl in controls:
             self.assertTrue(ctrl.get("gdpr"), f"{ctrl['id']} missing GDPR mapping")
             self.assertTrue(ctrl.get("iso27001"), f"{ctrl['id']} missing ISO 27001 mapping")
@@ -43,8 +43,8 @@ class TestOscalAndRunner(unittest.TestCase):
 
             result_block = ar["results"][0]
             obs_uuids = {o["uuid"] for o in result_block["observations"]}
-            self.assertEqual(len(obs_uuids), 28)
-            self.assertEqual(len(result_block["findings"]), 28)
+            self.assertEqual(len(obs_uuids), 33)
+            self.assertEqual(len(result_block["findings"]), 33)
 
             for finding in result_block["findings"]:
                 self.assertIn(

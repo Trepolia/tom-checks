@@ -1,18 +1,21 @@
 ---
-status: template        # delete this line once the register is filled in
+status: template        # delete this line once the register reflects your real processing
 last_reviewed:          # YYYY-MM-DD of your last full review
 owner: practice-owner
+source: Trepolia GDPR/AVG master pack, "Register of Processing Activities (Verwerkingsregister)"
 ---
-# Record of processing activities (GDPR Art. 30)
+# Register of processing activities (Verwerkingsregister, GDPR Art. 30)
 
-Most one-person businesses need this: regular client and invoicing work is not
-"occasional" processing, so the Art. 30(5) exemption rarely applies.
+Structure and activity IDs follow the master pack, so PA-xx means the same
+activity in every Trepolia document. Use one legal basis per purpose.
 
-**Controller:** <trade name>, KvK <number>, <contact address/email>
-**DPO:** none appointed (see dpia-dpo-decision)
+**Controller (Art. 30(1)(a)):** [LEGAL BUSINESS NAME], [ADDRESS], KvK [NUMBER], [CONTACT EMAIL]
 
-| ID | Purpose | Legal basis (one per purpose) | Data subjects | Data categories | Recipients / processors | Transfers outside EEA + safeguard | Retention (and source) | Security measures (TOM IDs) |
+| ID | Purpose (30(1)(b)) | Legal basis (Art. 6) | Categories of personal data (30(1)(c)) | Categories of data subjects (30(1)(c)) | Recipients / processors (30(1)(d)) | Transfers outside EEA + safeguard (30(1)(e)) | Retention period + source (30(1)(f)) | Security measures (30(1)(g)) |
 |---|---|---|---|---|---|---|---|---|
-| PA-01 | Client contract and communication | Art. 6(1)(b) contract | Client contacts | Name, business email, phone | Google (Workspace/Gmail) | US: EU-US DPF / SCCs | Contract + 2 years | TOM-01, TOM-11 |
-| PA-02 | Invoicing and bookkeeping | Art. 6(1)(c) legal obligation | Client contacts | Name, company, invoice data | Accounting tool, Belastingdienst | <fill in> | 7 years (AWR art. 52) | TOM-01, TOM-04 |
-| PA-03 | Prospect / networking contacts | Art. 6(1)(f) legitimate interest | Prospects | Name, role, business email | <fill in> | <fill in> | 2 years after last contact | TOM-11 |
+| PA-01 | Client contracting and delivery | Contract 6(1)(b) | Name, business contact details, job title, project briefs | Business clients and contact persons | [email host, cloud storage, PM tool] | [e.g. US: DPF / SCCs, or None] | Contract + 2 years (own policy) | TOM-01, TOM-11, TOM-19, TOM-26 |
+| PA-02 | Financial administration and invoicing | Legal obligation 6(1)(c) | Legal name, address, KvK, VAT ID, IBAN, transactions | Clients, suppliers | Bookkeeping software (processor); accountant (often independent controller); Belastingdienst | [Specify or None] | 7 years (Art. 52 AWR) | TOM-01, TOM-04, TOM-11 |
+| PA-03 | Website and digital product sales | Contract 6(1)(b) | Name, email, IP address, payment reference | Customers | Web host, payment provider, delivery platform | [Specify or None] | 2 years after purchase; invoice data see PA-02 | TOM-35, TOM-36 |
+| PA-04 | Newsletter and marketing | Consent 6(1)(a), Art. 7 | Name, email, click data | Subscribers | Email marketing platform | [Specify or None] | Until consent is withdrawn; keep proof of consent | TOM-34, TOM-36 |
+| PA-05 | AI-assisted notes and summaries | Contract 6(1)(b) | Pseudonymised intake notes | Clients and prospects | AI provider (processor, no training on inputs) | [Specify or None] | Delete inputs when the report is finished | TOM-29, TOM-30 |
+| PA-06 | Feedback form | Legitimate interests 6(1)(f); optional email: consent 6(1)(a) | Rating, comments, optional email | Readers, website visitors | Notion (processor) | US: DPF / SCCs | 12 months, then deleted | TOM-37, TOM-11 |

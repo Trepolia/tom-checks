@@ -36,7 +36,7 @@ controls/tom-catalog.yaml (OSCAL-like baseline)
 | `TOM-03` | OS security updates current | Automated | Art. 32(1)(b), (d) | A.8.8 | SI-2, RA-5 | `softwareupdate -l` reports `No new software available.` |
 | `TOM-04` | Encrypted backups (Time Machine) | Automated | Art. 32(1)(c) | A.8.13 | CP-9 | `tmutil latestbackup` exists and is ≤ 7 days old |
 | `TOM-05` | Record of Processing Activities (RoPA) | Evidence | Art. 30 | A.5.34 | PT-1, PT-3 | `processing-register.*` exists, reviewed ≤ 365 days |
-| `TOM-06` | Client & website Privacy Notice | Evidence | Art. 13, 14 | A.5.34 | PT-5, TR-1 | `privacy-notice.*` exists, reviewed ≤ 365 days |
+| `TOM-06` | Client & website Privacy Notice | Evidence | Art. 13, 14 | A.5.34 | PT-5 | `privacy-notice.*` exists, reviewed ≤ 365 days |
 | `TOM-07` | Data Retention & Deletion Schedule | Evidence | Art. 5(1)(e) | A.5.34, A.8.10 | SI-12, PT-2 | `retention-schedule.*` exists, reviewed ≤ 365 days |
 | `TOM-08` | Processor / Sub-processor DPA Register | Evidence | Art. 28 | A.5.20 | SA-9, SA-4 | `processor-dpa-list.*` exists, reviewed ≤ 365 days |
 | `TOM-09` | Personal Data Breach Log & Runbook | Evidence | Art. 33, 34 | A.5.26 | IR-6, IR-4 | `breach-log.*` exists, reviewed ≤ 365 days |
@@ -63,6 +63,11 @@ controls/tom-catalog.yaml (OSCAL-like baseline)
 | `TOM-30` | Pseudonymise/anonymise data before AI tool input | Attestation | Art. 5(1)(c), 25(1), 32(1)(a) | A.8.11, A.8.12, A.5.34 | SI-19, AC-4, PT-2 | Attested within last 180 days |
 | `TOM-31` | Cross-storage PII & secret scan log (OCR + sample test) | Evidence | Art. 32(1)(a), (b), (d), 5(1)(f) | A.8.12, A.5.17 | CA-7, SI-4, IA-5, AC-4 | `pii-secret-scan-log.*` exists, reviewed ≤ 90 days |
 | `TOM-32` | *(Phase 2)* Automated PII & secret scanner with OCR | Automated (`TBD`) | Art. 32(1)(b), (d), 5(1)(f) | A.8.12, A.5.17 | CA-7, SI-4, IA-5, AC-4 | Automated multi-store scan + OCR + synthetic test |
+| `TOM-33` | Data subject request procedure & log | Evidence | Art. 12, 15–22 | A.5.34 | PM-26, SI-18 | `dsr-log.*` exists, reviewed ≤ 365 days |
+| `TOM-34` | Proof of newsletter/marketing consent | Evidence | Art. 7(1), 6(1)(a) | A.5.34 | PT-4 | `consent-records.*` exists, reviewed ≤ 180 days |
+| `TOM-35` | Website served over trusted TLS | Automated | Art. 32(1)(a) | A.8.24, A.8.20 | SC-8, SC-23 | Trusted certificate, TLS 1.2+, ≥ 14 days left |
+| `TOM-36` | Cookie consent & privacy-friendly defaults | Attestation | Art. 25(2), 7 | A.5.34 | PT-4, PT-5 | Attested within last 180 days |
+| `TOM-37` | Feedback form review & 12-month deletion | Attestation | Art. 5(1)(c), (e) | A.8.10 | SI-12 | Attested within last 90 days |
 
 ---
 
@@ -70,6 +75,7 @@ controls/tom-catalog.yaml (OSCAL-like baseline)
 
 - **Automated macOS checks (`checks/mac.py`):** Calls `/usr/bin/fdesetup`, `/usr/libexec/ApplicationFirewall/socketfilterfw`, `/usr/sbin/softwareupdate`, and `/usr/bin/tmutil` via `subprocess.run`. Command outputs are sanitized so hostnames, serial numbers, usernames, and backup volume paths are never written into reports.
 - **Evidence-freshness checks (`checks/evidence.py`):** Looks up each document stem in `TOM_EVIDENCE_DIR` (or `--evidence-dir`). Prefers an explicit `last_reviewed: YYYY-MM-DD` field in Markdown/YAML frontmatter (so file copies or cloud syncs do not reset freshness), falling back to file `mtime` for PDFs/CSVs.
+- **Website check (`checks/web.py`):** Opens a verified TLS connection to the host in `params.host` or `TOM_SITE_HOST` and checks the protocol version and the days left on the certificate. The host name is not written into results.
 - **Attestation checks (`checks/attestation.py`):** Reads `attestations.yaml` from the local evidence directory and returns `attestation_due` if a control has no record or its `attested_date` has expired.
 
 ---
@@ -135,8 +141,8 @@ This writes synthetic, anonymised outputs to [`samples/assessment-results.json`]
 ## Profiles: assess a subset of the catalog
 
 A profile lists the control IDs that apply to one organisation. The first one is
-`controls/profiles/trepolia-minimum.yaml`, the 16-control minimum for a solo
-consulting practice; the reasoning and the triggers for adding controls are in
+`controls/profiles/trepolia-minimum.yaml`, the 23-control minimum for a solo
+consulting practice, aligned with the Trepolia GDPR/AVG master template pack; the reasoning and the triggers for adding controls are in
 [`docs/trepolia-minimum.md`](docs/trepolia-minimum.md).
 
 ```bash
@@ -151,7 +157,7 @@ a template cannot turn a control green before the content is written.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-scripts/install-schedule.sh --evidence-dir ~/Documents/gdpr-evidence   # Mondays 09:00
+scripts/install-schedule.sh --evidence-dir ~/Documents/gdpr-evidence --site-host <your-site>   # Mondays 09:00
 launchctl kickstart gui/$(id -u)/nl.trepolia.tom-checks                # run once now
 ```
 
@@ -175,3 +181,9 @@ python3 -m unittest discover -s tests -v
 
 - `out/` and `local-evidence/` are gitignored; keep real evidence files outside the repository.
 - No personal data, client names, hostnames, or hardware serials are stored in OSCAL observations or HTML reports.
+
+---
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE).

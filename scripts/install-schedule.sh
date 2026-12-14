@@ -1,7 +1,7 @@
 #!/bin/bash
 # Install (or remove) a weekly launchd job that runs the TOM checks.
 #   scripts/install-schedule.sh                 # Mondays 09:00, evidence in ~/Documents/gdpr-evidence
-#   scripts/install-schedule.sh --evidence-dir "/path/to/evidence" --weekday 1 --hour 9
+#   scripts/install-schedule.sh --evidence-dir "/path/to/evidence" --site-host example.nl --weekday 1 --hour 9
 #   scripts/install-schedule.sh --uninstall
 set -euo pipefail
 
@@ -11,6 +11,7 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CONFIG_DIR="$HOME/.config/tom-checks"
 EVIDENCE_DIR="$HOME/Documents/gdpr-evidence"
 PROFILE="trepolia-minimum"
+SITE_HOST=""
 WEEKDAY=1   # 0 = Sunday, 1 = Monday
 HOUR=9
 
@@ -18,6 +19,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --evidence-dir) EVIDENCE_DIR="$2"; shift 2 ;;
     --profile) PROFILE="$2"; shift 2 ;;
+    --site-host) SITE_HOST="$2"; shift 2 ;;
     --weekday) WEEKDAY="$2"; shift 2 ;;
     --hour) HOUR="$2"; shift 2 ;;
     --uninstall)
@@ -33,8 +35,8 @@ done
 
 mkdir -p "$CONFIG_DIR" "$EVIDENCE_DIR" "$HOME/Library/LaunchAgents" "$REPO_DIR/out"
 chmod 700 "$CONFIG_DIR"
-printf 'TOM_EVIDENCE_DIR=%q\nTOM_PROFILE=%q\nexport TOM_EVIDENCE_DIR TOM_PROFILE\n' \
-  "$EVIDENCE_DIR" "$PROFILE" > "$CONFIG_DIR/config.env"
+printf 'TOM_EVIDENCE_DIR=%q\nTOM_PROFILE=%q\nTOM_SITE_HOST=%q\nexport TOM_EVIDENCE_DIR TOM_PROFILE TOM_SITE_HOST\n' \
+  "$EVIDENCE_DIR" "$PROFILE" "$SITE_HOST" > "$CONFIG_DIR/config.env"
 
 # Copy starter templates only where no file exists yet; never overwrite evidence.
 for tpl in "$REPO_DIR"/templates/evidence/*.md; do

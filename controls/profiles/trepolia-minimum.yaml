@@ -1,27 +1,43 @@
-# Minimum TOM baseline for Trepolia: a one-person consulting practice in the
-# Netherlands (macOS laptop, Google account, AI assistants), before and during
-# its first client engagements. Rationale per control: docs/trepolia-minimum.md
+# Minimum TOM baseline for Trepolia: a one-person consulting and digital-products
+# practice in the Netherlands (macOS laptop, Google account, Notion, AI
+# assistants, website with newsletter and feedback form). Aligned with the
+# Trepolia GDPR/AVG master template pack (Notion). Rationale per control:
+# docs/trepolia-minimum.md
 profile: trepolia-minimum
 title: Trepolia Minimum GDPR TOM Baseline
-version: "1.0.0"
+version: "2.0.0"
 
 include:
-  # Technical baseline on the work laptop (automated)
+  # Technical: work laptop (automated)
   - TOM-01  # Full-disk encryption
   - TOM-02  # Host firewall
   - TOM-03  # OS security updates
   - TOM-04  # Recent backup
-  # Accountability documents (evidence freshness)
-  - TOM-05  # Record of processing activities
-  - TOM-06  # Privacy notice
-  - TOM-07  # Retention and deletion schedule
-  - TOM-08  # Processor and DPA register
-  - TOM-09  # Breach log and runbook
-  - TOM-10  # DPIA screening and DPO decision
-  - TOM-23  # Backup restore test
-  - TOM-29  # AI tool and extension allow-list
-  # Account and device hygiene (manual attestation)
+  # Technical: website (automated)
+  - TOM-35  # Trusted TLS on the website
+  # Accountability documents (evidence freshness; pack section in brackets)
+  - TOM-05  # Register of processing [1]
+  - TOM-06  # Privacy statement [8]
+  - TOM-07  # Retention schedule [4]
+  - TOM-08  # Processor and DPA register [5]
+  - TOM-09  # Breach register and protocol [11]
+  - TOM-10  # DPIA / DPO decision [7]
+  - TOM-23  # Backup restore test [9]
+  - TOM-29  # AI tool allow-list [6]
+  - TOM-33  # Data subject request log [10]
+  - TOM-34  # Proof of newsletter consent [RoPA PA-04]
+  # Access, devices, AI and website practice (manual attestation)
   - TOM-11  # MFA on Google and critical accounts
   - TOM-12  # Password manager, unique credentials
   - TOM-13  # Auto-lock and device security
-  - TOM-30  # No raw personal data into AI tools
+  - TOM-19  # Access limited to those who need it (privacy statement s.6)
+  - TOM-26  # Encryption in transit and of exports (privacy statement s.6)
+  - TOM-30  # Pseudonymise before AI; human review of AI output
+  - TOM-36  # Cookie consent, no pre-ticked boxes
+  - TOM-37  # Feedback form review and 12-month deletion [RoPA PA-06]
+
+# Profile-specific parameters. Set the website host here or in TOM_SITE_HOST.
+overrides:
+  TOM-35:
+    params:
+      min_days_valid: 14

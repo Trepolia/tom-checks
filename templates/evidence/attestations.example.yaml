@@ -4,13 +4,25 @@
 attestations:
   TOM-11:
     attested_date: YYYY-MM-DD
-    method: 2-step verification on Google, bank, domain registrar and password manager
+    method: 2-step verification on Google, Notion, bank, domain registrar, email platform and password manager
   TOM-12:
     attested_date: YYYY-MM-DD
     method: Password manager in use; no reused passwords in its security report
   TOM-13:
     attested_date: YYYY-MM-DD
     method: Screen lock <= 5 min with password; laptop never left unlocked in public
+  TOM-19:
+    attested_date: YYYY-MM-DD
+    method: Only the owner has access to client folders, Notion workspace and tools; no shared logins; old app connections removed
+  TOM-26:
+    attested_date: YYYY-MM-DD
+    method: Client files shared via access-controlled links over HTTPS; exports and USB media encrypted
   TOM-30:
     attested_date: YYYY-MM-DD
-    method: Personal data removed or pseudonymised before pasting into AI tools
+    method: Personal data removed or pseudonymised before AI input; every AI output reviewed by a person
+  TOM-36:
+    attested_date: YYYY-MM-DD
+    method: Website checked in a fresh browser; no analytics or marketing cookies before consent; no pre-ticked boxes
+  TOM-37:
+    attested_date: YYYY-MM-DD
+    method: Feedback entries reviewed; entries with personal or client data removed; entries older than 12 months deleted

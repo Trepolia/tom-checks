@@ -112,7 +112,6 @@ controls:
       - "A.5.34"
     nist80053:
       - "PT-5"
-      - "TR-1"
     type: evidence_freshness
     check: evidence.check_evidence_freshness
     params:
@@ -676,4 +675,105 @@ controls:
     type: automated
     check: TBD
     pass_criterion: "Automated scanner inspects laptop, cloud drives, email attachments, notes, and code repos with OCR enabled, passes synthetic sample detection tests, and records dated results."
+    owner: practice-owner
+
+  # --- Added 2026-12: aligned with the Trepolia GDPR/AVG master template pack ---
+  - id: TOM-33
+    title: Data subject request procedure and log
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 12"
+      - "Art. 15-22"
+    iso27001:
+      - "A.5.34"
+    nist80053:
+      - "PM-26"
+      - "SI-18"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: dsr-log
+      max_age_days: 365
+    pass_criterion: "dsr-log file (procedure + request log with one-month deadline) exists in local evidence folder and was reviewed within 365 days."
+    owner: practice-owner
+
+  - id: TOM-34
+    title: Proof of consent for newsletter and marketing
+    category: organisational
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 7(1)"
+      - "Art. 6(1)(a)"
+    iso27001:
+      - "A.5.34"
+    nist80053:
+      - "PT-4"
+    type: evidence_freshness
+    check: evidence.check_evidence_freshness
+    params:
+      stem: consent-records
+      max_age_days: 180
+    pass_criterion: "consent-records file (double opt-in setting, export location, withdrawal handling) exists and was reviewed within 180 days."
+    owner: practice-owner
+
+  - id: TOM-35
+    title: Website served over trusted TLS
+    category: technical
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 32(1)(a)"
+    iso27001:
+      - "A.8.24"
+      - "A.8.20"
+    nist80053:
+      - "SC-8"
+      - "SC-23"
+    type: automated
+    check: web.check_site_tls
+    params:
+      min_days_valid: 14
+    pass_criterion: "Website (params.host or TOM_SITE_HOST) presents a trusted certificate over TLS 1.2+ valid for at least 14 more days."
+    owner: practice-owner
+
+  - id: TOM-36
+    title: Cookie consent and privacy-friendly website defaults
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 25(2)"
+      - "Art. 7"
+    iso27001:
+      - "A.5.34"
+    nist80053:
+      - "PT-4"
+      - "PT-5"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 180
+    pass_criterion: "Manual attestation within 180 days: no non-essential cookies or analytics before consent (Telecommunicatiewet art. 11.7a) and no pre-ticked consent boxes."
+    owner: practice-owner
+
+  - id: TOM-37
+    title: Feedback form review and 12-month deletion
+    category: attestation
+    phase: 1
+    enabled: true
+    gdpr:
+      - "Art. 5(1)(c)"
+      - "Art. 5(1)(e)"
+    iso27001:
+      - "A.8.10"
+    nist80053:
+      - "SI-12"
+    type: attestation
+    check: attestation.check_attestation
+    params:
+      max_age_days: 90
+    pass_criterion: "Manual attestation within 90 days: feedback entries reviewed, entries with personal or client data removed, entries older than 12 months deleted."
     owner: practice-owner
