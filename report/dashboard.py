@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import base64
 import html
+from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from checks import CheckResult
 
@@ -13,6 +16,42 @@ _STATUS_LABELS = {
     "attestation_due": "ATTESTATION DUE",
     "error": "ERROR",
 }
+
+
+_FONTS_DIR = Path(__file__).parent / "fonts"
+
+# Trepolia avatar: white "T" on a graphite square with one light-navy bar.
+_FAVICON = "data:image/svg+xml," + quote(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="12" fill="#171717"/>'
+    '<text x="32" y="44" text-anchor="middle" font-family="Georgia,serif" '
+    'font-weight="600" font-size="36" fill="#F7F6F3">T</text>'
+    '<rect x="17" y="49" width="30" height="5" rx="2.5" fill="#8FA9D6"/></svg>'
+)
+
+
+def _font_faces() -> str:
+    """Embed the brand fonts so the page stays self-contained.
+
+    Fonts are inlined rather than loaded from Google Fonts: the dashboard
+    makes no third-party requests, which matters for a GDPR report.
+    """
+    faces = [
+        ("Source Sans 3", "SourceSans3-latin.woff2", "200 900"),
+        ("Source Serif 4", "SourceSerif4-latin.woff2", "200 900"),
+    ]
+    css: list[str] = []
+    for family, filename, weight in faces:
+        path = _FONTS_DIR / filename
+        if not path.is_file():
+            continue
+        data = base64.b64encode(path.read_bytes()).decode("ascii")
+        css.append(
+            f'@font-face {{ font-family: "{family}"; font-style: normal; '
+            f"font-weight: {weight}; font-display: swap; "
+            f'src: local("{family}"), url(data:font/woff2;base64,{data}) format("woff2"); }}'
+        )
+    return "\n    ".join(css)
 
 
 def render_dashboard_html(
@@ -30,7 +69,7 @@ def render_dashboard_html(
     pass_pct = round((counts["pass"] / total) * 100) if total else 0
     title = html.escape(str(catalog_meta.get("title", "GDPR TOM Compliance Dashboard")))
     sample_banner = (
-        '<div class="banner">Sample Output — synthetic anonymised data for demonstration</div>'
+        '<div class="banner"><strong>Sample output.</strong> Synthetic, anonymised data for demonstration.</div>'
         if is_sample
         else ""
     )
@@ -78,167 +117,173 @@ def render_dashboard_html(
 
     table_body = "\n".join(rows_html)
 
+    footer_note = "Sample output" if is_sample else "Confidential"
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title}</title>
+  <title>{title} · Trepolia</title>
+  <link rel="icon" href="{_FAVICON}" />
   <style>
+    {_font_faces()}
+    /* Trepolia brand, Palette 1 (graphite and navy). Navy is the single highlight. */
     :root {{
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --pass-bg: #dcfce7;
-      --pass-fg: #166534;
-      --fail-bg: #fee2e2;
-      --fail-fg: #991b1b;
-      --due-bg: #fef3c7;
-      --due-fg: #92400e;
-      --err-bg: #e2e8f0;
-      --err-fg: #334155;
-      --accent: #1d4ed8;
+      --graphite: #171717;
+      --paper: #F7F6F3;
+      --navy: #1F3A68;
+      --light-navy: #8FA9D6;
+      --grey: #6B6B6B;
+      --stone: #E5E2DC;
+      --bar: #CFCFCF;
+      --head: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --body: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     }}
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--graphite);
       line-height: 1.5;
     }}
-    .container {{ max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }}
-    .banner {{
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-      font-weight: 500;
-    }}
-    header {{
+    .container {{ max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; }}
+    .brandbar {{
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-end;
       gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--stone);
+      margin-bottom: 24px;
+    }}
+    .wordmark {{ font: 600 1.6rem/1 var(--head); letter-spacing: -0.01em; color: var(--graphite); }}
+    .bars {{ display: grid; gap: 3px; margin-top: 6px; width: 7.2rem; }}
+    .bars span {{ height: 4px; border-radius: 2px; background: var(--graphite); }}
+    .bars span.var {{ background: var(--light-navy); }}
+    .product {{ color: var(--grey); font-size: 0.9rem; text-align: right; }}
+    .banner {{
+      border: 1px solid var(--stone);
+      border-left: 3px solid var(--graphite);
+      color: var(--graphite);
+      padding: 10px 14px;
+      font-size: 0.9rem;
       margin-bottom: 22px;
     }}
-    h1 {{ margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }}
-    .meta {{ color: var(--muted); font-size: 0.9rem; }}
+    header {{ margin-bottom: 22px; }}
+    h1 {{ margin: 0; font: 600 1.9rem/1.15 var(--head); letter-spacing: -0.01em; }}
+    .meta {{ color: var(--grey); font-size: 0.9rem; margin-top: 6px; }}
     .kpis {{
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }}
-    .kpi {{
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }}
-    .kpi-label {{ font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
-    .kpi-val {{ font-size: 1.75rem; font-weight: 700; margin-top: 4px; }}
-    .controls-bar {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }}
+    .kpi {{ border: 1px solid var(--stone); border-radius: 6px; padding: 14px 16px; }}
+    .kpi-label {{ font-size: 0.8rem; color: var(--grey); text-transform: uppercase; letter-spacing: 0.05em; }}
+    .kpi-val {{ font: 600 1.9rem/1.2 var(--head); margin-top: 4px; }}
+    .kpi-score .kpi-val {{ color: var(--navy); }}
+    .meter {{ height: 6px; background: var(--bar); border-radius: 3px; margin-top: 8px; overflow: hidden; }}
+    .meter span {{ display: block; height: 100%; background: var(--navy); }}
+    .controls-bar {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }}
     .filter-btn {{
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--stone);
+      color: var(--graphite);
       border-radius: 999px;
       padding: 6px 14px;
-      font-size: 0.85rem;
+      font: 400 0.88rem var(--body);
       cursor: pointer;
     }}
-    .filter-btn.active {{
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }}
-    .table-wrap {{
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow-x: auto;
-    }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 0.92rem; }}
+    .filter-btn:hover {{ border-color: var(--grey); }}
+    .filter-btn:focus-visible {{ outline: 2px solid var(--navy); outline-offset: 2px; }}
+    .filter-btn.active {{ background: var(--graphite); color: var(--paper); border-color: var(--graphite); }}
+    .table-wrap {{ border: 1px solid var(--stone); border-radius: 6px; overflow-x: auto; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 0.93rem; }}
     th, td {{
       padding: 13px 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--stone);
       text-align: left;
       vertical-align: top;
     }}
     th {{
-      background: #f1f5f9;
       font-size: 0.78rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      letter-spacing: 0.05em;
+      color: var(--grey);
     }}
     tr:last-child td {{ border-bottom: none; }}
-    .ctrl-id {{ font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }}
-    .ctrl-cat {{ font-size: 0.78rem; color: var(--muted); text-transform: capitalize; margin-top: 2px; }}
+    .ctrl-id {{ font-weight: 600; font-family: var(--mono); font-size: 0.88rem; }}
+    .ctrl-cat {{ font-size: 0.78rem; color: var(--grey); text-transform: capitalize; margin-top: 2px; }}
     .ctrl-title {{ font-weight: 600; }}
-    .ctrl-criterion {{ font-size: 0.82rem; color: var(--muted); margin-top: 3px; }}
+    .ctrl-criterion {{ font-size: 0.84rem; color: var(--grey); margin-top: 3px; }}
     .col-fw {{ min-width: 220px; font-size: 0.82rem; }}
     .col-fw > div {{ margin-bottom: 4px; }}
-    .fw-label {{
-      display: inline-block;
-      width: 38px;
-      font-weight: 600;
-      color: var(--muted);
-      font-size: 0.74rem;
-    }}
+    .fw-label {{ display: inline-block; width: 38px; font-weight: 600; color: var(--grey); font-size: 0.74rem; }}
     .tag {{
       display: inline-block;
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: 3px;
       font-size: 0.76rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--mono);
       margin-right: 3px;
+      background: var(--stone);
+      color: var(--graphite);
     }}
-    .tag-gdpr {{ background: #eff6ff; color: #1e40af; }}
-    .tag-iso {{ background: #f3e8ff; color: #6b21a8; }}
-    .tag-nist {{ background: #ecfeff; color: #155e75; }}
+    /* Status is told by label and shape, not by colour alone. */
     .badge {{
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       white-space: nowrap;
+      border: 1px solid var(--graphite);
     }}
-    .badge-pass {{ background: var(--pass-bg); color: var(--pass-fg); }}
-    .badge-fail {{ background: var(--fail-bg); color: var(--fail-fg); }}
-    .badge-attestation_due {{ background: var(--due-bg); color: var(--due-fg); }}
-    .badge-error {{ background: var(--err-bg); color: var(--err-fg); }}
-    .ev-summary {{ font-size: 0.86rem; }}
-    .ev-ts {{ font-size: 0.76rem; color: var(--muted); margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }}
+    .badge-pass {{ border-color: var(--stone); color: var(--grey); }}
+    .badge-fail {{ background: var(--graphite); color: var(--paper); }}
+    .badge-attestation_due {{ border-style: dashed; color: var(--graphite); }}
+    .badge-error {{ border-style: dotted; border-color: var(--grey); color: var(--grey); }}
+    .ev-summary {{ font-size: 0.88rem; }}
+    .ev-ts {{ font-size: 0.76rem; color: var(--grey); margin-top: 4px; font-family: var(--mono); }}
+    footer {{
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--stone);
+      color: var(--grey);
+      font-size: 0.82rem;
+    }}
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="brandbar">
+      <div aria-label="Trepolia">
+        <div class="wordmark">Trepolia</div>
+        <div class="bars" aria-hidden="true">
+          <span style="width:62%"></span><span style="width:78%"></span><span style="width:54%"></span><span class="var" style="width:100%"></span><span style="width:70%"></span>
+        </div>
+      </div>
+      <div class="product">GDPR TOM checks</div>
+    </div>
     {sample_banner}
     <header>
-      <div>
-        <h1>{title}</h1>
-        <div class="meta">OSCAL v1.1.3 · Last run: {html.escape(run_timestamp)}</div>
-      </div>
+      <h1>{title}</h1>
+      <div class="meta">OSCAL v1.1.3 · Last run: {html.escape(run_timestamp)}</div>
     </header>
 
     <section class="kpis">
-      <div class="kpi">
+      <div class="kpi kpi-score">
         <div class="kpi-label">Compliance Score</div>
         <div class="kpi-val">{pass_pct}%</div>
+        <div class="meter" role="img" aria-label="{pass_pct}% of controls pass"><span style="width:{pass_pct}%"></span></div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Total Controls</div>
@@ -246,15 +291,15 @@ def render_dashboard_html(
       </div>
       <div class="kpi">
         <div class="kpi-label">Pass</div>
-        <div class="kpi-val" style="color: var(--pass-fg);">{counts['pass']}</div>
+        <div class="kpi-val">{counts['pass']}</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Fail</div>
-        <div class="kpi-val" style="color: var(--fail-fg);">{counts['fail']}</div>
+        <div class="kpi-val">{counts['fail']}</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Attestation Due</div>
-        <div class="kpi-val" style="color: var(--due-fg);">{counts['attestation_due']}</div>
+        <div class="kpi-val">{counts['attestation_due']}</div>
       </div>
     </section>
 
@@ -284,6 +329,11 @@ def render_dashboard_html(
         </tbody>
       </table>
     </div>
+
+    <footer>
+      <span>Trepolia · GDPR TOM checks</span>
+      <span>{footer_note}</span>
+    </footer>
   </div>
   <script>
     function filterRows(criteria, btn) {{
