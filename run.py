@@ -11,7 +11,7 @@ from typing import Any, Optional
 
 import yaml
 
-from checks import CheckResult, attestation, evidence, gdrive, mac, utc_now_iso, web
+from checks import CheckResult, attestation, evidence, gdrive, mac, notion, utc_now_iso, web
 from oscal.exporter import build_oscal_assessment_results
 from report.dashboard import render_dashboard_html
 
@@ -78,6 +78,7 @@ def evaluate_control(
     control: dict[str, Any],
     evidence_dir: Optional[Path],
     attestations: dict[str, dict[str, Any]],
+    notion_config: Optional[dict[str, Any]] = None,
 ) -> CheckResult:
     """Dispatch a single catalog control to its check function."""
     check_name = control.get("check", "")
@@ -92,6 +93,14 @@ def evaluate_control(
     if check_name == "mac.check_timemachine":
         return mac.check_timemachine(max_age_days=int(params.get("max_age_days", 7)))
     if check_name == "evidence.check_evidence_freshness":
+        page_id = notion.page_for_stem(notion_config or {}, str(params["stem"]))
+        if page_id:
+            return notion.check_page_freshness(
+                page_id=page_id,
+                stem=str(params["stem"]),
+                max_age_days=int(params.get("max_age_days", 365)),
+                config=notion_config,
+            )
         return evidence.check_evidence_freshness(
             evidence_dir=evidence_dir,
             stem=str(params["stem"]),
@@ -418,12 +427,13 @@ def main(argv: Optional[list[str]] = None) -> int:
             evidence_dir / "attestations.yaml" if evidence_dir else None
         )
         attestations_data = attestation.load_attestations(att_path)
+        notion_config = notion.load_config(evidence_dir)
 
         evaluations = []
         for ctrl in controls:
             if not ctrl.get("enabled", True):
                 continue
-            result = evaluate_control(ctrl, evidence_dir, attestations_data)
+            result = evaluate_control(ctrl, evidence_dir, attestations_data, notion_config)
             evaluations.append((ctrl, result))
 
     out_dir.mkdir(parents=True, exist_ok=True)

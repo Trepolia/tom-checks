@@ -76,6 +76,7 @@ controls/tom-catalog.yaml (OSCAL-like baseline)
 - **Automated macOS checks (`checks/mac.py`):** Calls `/usr/bin/fdesetup`, `/usr/libexec/ApplicationFirewall/socketfilterfw`, `/usr/sbin/softwareupdate`, and `/usr/bin/tmutil` via `subprocess.run`. Command outputs are sanitized so hostnames, serial numbers, usernames, and backup volume paths are never written into reports.
 - **Evidence-freshness checks (`checks/evidence.py`):** Looks up each document stem in `TOM_EVIDENCE_DIR` (or `--evidence-dir`). Prefers an explicit `last_reviewed: YYYY-MM-DD` field in Markdown/YAML frontmatter (so file copies or cloud syncs do not reset freshness), falling back to file `mtime` for PDFs/CSVs.
 - **Website check (`checks/web.py`):** Opens a verified TLS connection to the host in `params.host` or `TOM_SITE_HOST` and checks the protocol version and the days left on the certificate. The host name is not written into results.
+- **Notion evidence checks (`checks/notion.py`):** For stems mapped in `notion-evidence.yaml`, reads the page properties `Last reviewed` and `Status` via the Notion API (status `Template` fails). Content, titles and page IDs are never written into reports.
 - **Attestation checks (`checks/attestation.py`):** Reads `attestations.yaml` from the local evidence directory and returns `attestation_due` if a control has no record or its `attested_date` has expired.
 
 ---
@@ -152,6 +153,13 @@ python3 run.py --profile trepolia-minimum            # or --profile path/to/prof
 Starter evidence files are in `templates/evidence/`. Each carries
 `status: template`, and a file with that flag always fails its check, so copying
 a template cannot turn a control green before the content is written.
+
+## Evidence kept in Notion
+
+Map evidence stems to Notion pages in `<evidence folder>/notion-evidence.yaml`, and
+tom-checks reads only each page's review date and status through a read-only
+integration whose token sits in the macOS Keychain. Setup:
+[`docs/notion-evidence.md`](docs/notion-evidence.md).
 
 ## Weekly automated run on macOS
 

@@ -63,10 +63,10 @@ To add one, put its ID in the profile's `include` list.
 
 ## Open points
 
-- **Evidence lives in Notion, checks read files.** Until a Notion reader exists,
-  export each completed Notion page to the evidence folder as Markdown and keep
-  the `last_reviewed` frontmatter. Keep Trepolia's own filled-in documents apart
-  from the public master pack templates.
+- **Evidence lives in Notion.** Evidence controls read the review date and
+  status of Trepolia's own filled-in Notion pages (setup:
+  [`notion-evidence.md`](notion-evidence.md)). Keep those pages apart from the
+  public master pack templates.
 - **Website host:** set `--site-host` when installing the schedule, or TOM-35
   reports an error.
 - **Google account type:** a personal Google account runs on consumer terms with
