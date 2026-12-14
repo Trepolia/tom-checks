@@ -1,6 +1,6 @@
 {
   "assessment-results": {
-    "uuid": "79df4dcf-0f82-437d-8ac0-2a5ea1ebc189",
+    "uuid": "fd4ba6f1-eee5-48f0-b217-7664bf20b9b6",
     "metadata": {
       "title": "Practice GDPR TOM Baseline - Assessment Results",
       "last-modified": "2026-12-11T10:00:00Z",
@@ -14,7 +14,7 @@
       ],
       "parties": [
         {
-          "uuid": "0a469f6e-9c26-4449-a396-7bddf6df7feb",
+          "uuid": "16921be6-4a2e-4631-a9c9-d9e7ddb44f6c",
           "type": "organization",
           "name": "Solo Practice (Anonymised)"
         }
@@ -26,7 +26,7 @@
     },
     "results": [
       {
-        "uuid": "23c8ad7d-065b-4326-adc9-65d2c01b2e1b",
+        "uuid": "fb341daf-23f8-4d16-8fe8-c4643f2dceaa",
         "title": "GDPR Technical and Organisational Measures Assessment",
         "description": "Automated macOS baseline, local evidence-freshness, and attestation checks mapped to GDPR, ISO/IEC 27001:2022, and NIST SP 800-53 Rev 5.",
         "start": "2026-12-11T10:00:00Z",
@@ -141,7 +141,7 @@
         },
         "observations": [
           {
-            "uuid": "53a7c2b8-8825-46c7-a5ac-f5a8864050c8",
+            "uuid": "6be05ef5-a3fa-4b1e-8233-dca66c329de9",
             "title": "Check output for TOM-01: Full-disk encryption (FileVault)",
             "description": "Criterion: fdesetup status reports 'FileVault is On.' | Observed: FileVault full-disk encryption is On.",
             "methods": [
@@ -162,7 +162,7 @@
             ]
           },
           {
-            "uuid": "b964f7cc-6efd-4e9c-bef9-d5b6111c1ce3",
+            "uuid": "4b17b46b-08bf-4ae2-bee5-d2102fa2ec7d",
             "title": "Check output for TOM-02: Host application firewall enabled",
             "description": "Criterion: socketfilterfw --getglobalstate reports firewall enabled (state = 1). | Observed: macOS Application Firewall is enabled.",
             "methods": [
@@ -183,7 +183,7 @@
             ]
           },
           {
-            "uuid": "3ee623cb-9d4a-4105-a4c1-b2c771f35b83",
+            "uuid": "2756ab18-8ea7-4673-849d-7a0641c22455",
             "title": "Check output for TOM-03: Operating system security updates current",
             "description": "Criterion: softwareupdate -l reports 'No new software available.' | Observed: No pending macOS software updates.",
             "methods": [
@@ -204,7 +204,7 @@
             ]
           },
           {
-            "uuid": "bdb8d17c-dc9e-49a0-a29c-a5eabd2a97a4",
+            "uuid": "885df359-6ea6-41ee-bf4b-2a22ba1d004b",
             "title": "Check output for TOM-04: Regular encrypted backups (Time Machine)",
             "description": "Criterion: tmutil latestbackup exists and is at most 7 days old. | Observed: Latest Time Machine backup is 2 day(s) old (2026-12-09).",
             "methods": [
@@ -225,7 +225,7 @@
             ]
           },
           {
-            "uuid": "845162d4-ddc0-480f-a32f-fb25f60e03cc",
+            "uuid": "094eea94-8f3f-4019-be7b-83ae9be0ccf0",
             "title": "Check output for TOM-05: Record of Processing Activities (RoPA)",
             "description": "Criterion: processing-register file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'processing-register' reviewed 45 day(s) ago (2026-10-27, via metadata).",
             "methods": [
@@ -246,7 +246,7 @@
             ]
           },
           {
-            "uuid": "92a1ad7a-3ba9-419b-837f-9cd08bcd2a34",
+            "uuid": "fc65d2bb-7599-4b17-888c-c3b5f678dfeb",
             "title": "Check output for TOM-06: Client and website Privacy Notice",
             "description": "Criterion: privacy-notice file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'privacy-notice' reviewed 45 day(s) ago (2026-10-27, via metadata).",
             "methods": [
@@ -267,7 +267,7 @@
             ]
           },
           {
-            "uuid": "8e66c267-ce03-479e-a58c-687faf950699",
+            "uuid": "7a196c38-1b6b-45b2-af43-2358900b86bc",
             "title": "Check output for TOM-07: Data Retention and Deletion Schedule",
             "description": "Criterion: retention-schedule file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'retention-schedule' reviewed 120 day(s) ago (2026-08-13, via metadata).",
             "methods": [
@@ -288,7 +288,7 @@
             ]
           },
           {
-            "uuid": "055eb5dc-f847-41ff-bf37-a378de6b3452",
+            "uuid": "040dff3e-1833-44df-ba54-d673eda16a8f",
             "title": "Check output for TOM-08: Processor and Sub-processor DPA Register",
             "description": "Criterion: processor-dpa-list file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'processor-dpa-list' is stale: 390 day(s) old (last reviewed 2025-11-16, limit 365 days).",
             "methods": [
@@ -309,7 +309,7 @@
             ]
           },
           {
-            "uuid": "53b86531-1a00-43a4-80ff-77a0aa39ea04",
+            "uuid": "89ad20be-d511-41da-9ebd-4ecbcb25dd12",
             "title": "Check output for TOM-09: Personal Data Breach Log and Notification Runbook",
             "description": "Criterion: breach-log file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'breach-log' reviewed 30 day(s) ago (2026-11-11, via metadata).",
             "methods": [
@@ -330,7 +330,7 @@
             ]
           },
           {
-            "uuid": "a04942cd-5854-4626-a11a-5b0956d2fe2f",
+            "uuid": "0722ee13-9d5d-4a31-9849-e5425fec9131",
             "title": "Check output for TOM-10: DPIA Screening and DPO Necessity Decision",
             "description": "Criterion: dpia-dpo-decision file exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'dpia-dpo-decision' reviewed 90 day(s) ago (2026-09-12, via metadata).",
             "methods": [
@@ -351,7 +351,7 @@
             ]
           },
           {
-            "uuid": "43e1e472-333e-4288-ba42-11fa66703eec",
+            "uuid": "55db526d-798f-41f3-a31e-f8a336bf1217",
             "title": "Check output for TOM-11: Multi-factor authentication on Google and critical accounts",
             "description": "Criterion: Manual attestation confirming MFA on primary accounts recorded within 180 days. | Observed: Attestation expired: 210 day(s) old (attested 2026-05-15, limit 180 days).",
             "methods": [
@@ -372,7 +372,7 @@
             ]
           },
           {
-            "uuid": "041305ee-dc3d-4118-a82a-ebf4a3cbaef1",
+            "uuid": "203489e3-6b59-46dc-bd36-3afe12fe566c",
             "title": "Check output for TOM-12: Password manager and unique credentials enforced",
             "description": "Criterion: Manual attestation confirming password manager usage recorded within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Password manager vault audit.",
             "methods": [
@@ -393,7 +393,7 @@
             ]
           },
           {
-            "uuid": "16eda312-e5a4-4a51-bba0-b4736aae402d",
+            "uuid": "92f070e3-46ba-4a48-92a9-71110eeb6c2d",
             "title": "Check output for TOM-13: Workstation auto-lock and physical device security",
             "description": "Criterion: Manual attestation confirming screen auto-lock and physical lock rules within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Screen lock timeout <= 5 min verified.",
             "methods": [
@@ -414,7 +414,7 @@
             ]
           },
           {
-            "uuid": "7877bb43-7e46-47bb-b5ab-e0d1649ca07f",
+            "uuid": "b9e18308-bf56-4cb8-b005-af52736169c7",
             "title": "Check output for TOM-16: Physical security of premises, safes, and equipment",
             "description": "Criterion: Manual attestation confirming locked premises/safe storage for physical records and backup media within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Locked office & backup drive safe verified.",
             "methods": [
@@ -435,7 +435,7 @@
             ]
           },
           {
-            "uuid": "e21d70c6-8874-446b-8fae-d9798bc5edbd",
+            "uuid": "5ba57f9b-bce4-4759-91bd-9e367f335abd",
             "title": "Check output for TOM-17: Network segregation and perimeter firewall",
             "description": "Criterion: Manual attestation confirming router/perimeter firewall enabled and work systems segregated from guest/IoT networks within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Router firewall and guest VLAN segregation verified.",
             "methods": [
@@ -456,7 +456,7 @@
             ]
           },
           {
-            "uuid": "0b3f4bf0-5644-4d87-93e5-d3d590e60bf6",
+            "uuid": "8eba4135-f54a-455d-b04d-eff5fefef70f",
             "title": "Check output for TOM-18: Individual named accounts and authorisation register",
             "description": "Criterion: authorisation-register file exists linking each account to 1 named person (no shared logins) and documenting access rights, reviewed within 365 days. | Observed: Evidence 'authorisation-register' reviewed 30 day(s) ago (2026-11-11, via metadata).",
             "methods": [
@@ -477,7 +477,7 @@
             ]
           },
           {
-            "uuid": "88b5f279-9317-4c55-a7fb-d42b6cbbce00",
+            "uuid": "4f620387-4768-43ea-8147-723240d5ff3c",
             "title": "Check output for TOM-19: Least-privilege technical access enforcement and periodic review",
             "description": "Criterion: Manual attestation confirming least-privilege roles, restricted admin rights, and semi-annual permission review within 180 days. | Observed: Attested 45 day(s) ago (2026-10-27): Least-privilege roles & semi-annual access review.",
             "methods": [
@@ -498,7 +498,7 @@
             ]
           },
           {
-            "uuid": "9fbf93ca-a23c-4c81-a020-7dfe82354d6a",
+            "uuid": "ea7a214d-59f6-43a7-a218-c4e93274c39d",
             "title": "Check output for TOM-20: System access and security audit logging",
             "description": "Criterion: Manual attestation confirming access and authentication logfiles are enabled, protected, retained, and reviewed within 180 days. | Observed: Attested 45 day(s) ago (2026-10-27): System access and authentication logfiles verified.",
             "methods": [
@@ -519,7 +519,7 @@
             ]
           },
           {
-            "uuid": "e1f40d3a-f6a0-4f01-af64-19aea9bb2450",
+            "uuid": "81500a81-1f95-41fb-8304-8233e2baeb2c",
             "title": "Check output for TOM-21: Technical vulnerability and patch management procedure",
             "description": "Criterion: patch-management file exists documenting vulnerability monitoring, severity SLAs, and remediation tracking, reviewed within 180 days. | Observed: Evidence 'patch-management' reviewed 45 day(s) ago (2026-10-27, via metadata).",
             "methods": [
@@ -540,7 +540,7 @@
             ]
           },
           {
-            "uuid": "db201021-7c3b-4384-b07d-60c856020bad",
+            "uuid": "add18753-d639-4184-aaff-b10f0db0433e",
             "title": "Check output for TOM-22: Browsers, third-party apps, and anti-malware definitions current",
             "description": "Criterion: Manual attestation confirming browsers, third-party apps, and virus/malware scanner signatures auto-update and are current within 90 days. | Observed: Attested 20 day(s) ago (2026-11-21): Browsers, apps, and XProtect signatures current.",
             "methods": [
@@ -561,7 +561,7 @@
             ]
           },
           {
-            "uuid": "a82d303e-45a3-4965-a83b-162755932e6f",
+            "uuid": "006330d4-3822-4b56-a841-00f7ee2c48ef",
             "title": "Check output for TOM-23: Backup restore testing and timely recovery verification",
             "description": "Criterion: backup-restore-test log exists proving timely restoration of personal data from backup within 180 days. | Observed: Evidence 'backup-restore-test' reviewed 40 day(s) ago (2026-11-01, via metadata).",
             "methods": [
@@ -582,7 +582,7 @@
             ]
           },
           {
-            "uuid": "5ce9bfdd-2a9e-44ba-9ceb-2730de6613bc",
+            "uuid": "95f91e23-19ef-4ae9-8bcc-35dc61d6193f",
             "title": "Check output for TOM-24: System redundancy and single-point-of-failure assessment",
             "description": "Criterion: redundancy-assessment file exists evaluating where double systems or failover components are required for availability, reviewed within 365 days. | Observed: Evidence 'redundancy-assessment' reviewed 90 day(s) ago (2026-09-12, via metadata).",
             "methods": [
@@ -603,7 +603,7 @@
             ]
           },
           {
-            "uuid": "56946418-461a-44f5-a4ea-59a449df4549",
+            "uuid": "82393aee-4741-4808-93e0-9d93783620b4",
             "title": "Check output for TOM-26: Encryption of personal data in transit and in cloud/portable storage",
             "description": "Criterion: Manual attestation confirming TLS/HTTPS for data in transit and encryption of portable media and cloud exports within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): TLS/HTTPS and encrypted archive transfers verified.",
             "methods": [
@@ -624,7 +624,7 @@
             ]
           },
           {
-            "uuid": "88b8743a-1514-43de-acda-254e127c3707",
+            "uuid": "e7c2b7df-7fda-4813-8c33-ed84f0ae5bfa",
             "title": "Check output for TOM-27: Keyed cryptographic hashing for pseudonymisation of personal data",
             "description": "Criterion: Manual attestation confirming salted/keyed hashing (e.g. HMAC-SHA256) is used where identifiers are pseudonymised (or N/A scope documented) within 365 days. | Observed: Attested 60 day(s) ago (2026-10-12): Keyed HMAC-SHA256 pseudonymisation policy verified.",
             "methods": [
@@ -645,7 +645,7 @@
             ]
           },
           {
-            "uuid": "6671273d-8f26-4e19-8ce7-e40f984e95e1",
+            "uuid": "ad5a65a9-ae46-49e1-b7c7-c7bad6a9e585",
             "title": "Check output for TOM-28: Data minimisation via client-side and on-device processing",
             "description": "Criterion: privacy-by-design-architecture note exists documenting minimal server-side processing and preference for user-device execution, reviewed within 365 days. | Observed: Evidence 'privacy-by-design-architecture' reviewed 90 day(s) ago (2026-09-12, via metadata).",
             "methods": [
@@ -666,7 +666,7 @@
             ]
           },
           {
-            "uuid": "b3f893b0-4da4-4957-8f3e-6c161434ec4e",
+            "uuid": "76f2cf10-5e01-4e0c-93fe-aac0f982b5da",
             "title": "Check output for TOM-29: AI tool, plugin, and browser extension allow-list",
             "description": "Criterion: ai-tool-allowlist file exists listing approved AI tools, plugins, and browser extensions (blocking or gating unapproved tools), reviewed within 180 days. | Observed: Evidence 'ai-tool-allowlist' reviewed 30 day(s) ago (2026-11-11, via metadata).",
             "methods": [
@@ -687,7 +687,7 @@
             ]
           },
           {
-            "uuid": "f56ea482-9f74-4f35-bbc1-bf9da952d170",
+            "uuid": "00ab436d-bb4b-4890-bc39-d87eb356dd37",
             "title": "Check output for TOM-30: Pseudonymisation or anonymisation of personal data before AI tool input",
             "description": "Criterion: Manual attestation confirming personal data is pseudonymised or anonymised before input into any AI tool within 180 days. | Observed: Attested 30 day(s) ago (2026-11-11): Pre-AI PII pseudonymisation/anonymisation verified.",
             "methods": [
@@ -708,7 +708,7 @@
             ]
           },
           {
-            "uuid": "319ab491-91d3-4a77-94f1-6cab3322020f",
+            "uuid": "448617e9-ff1e-4065-8ee0-3cca598c3443",
             "title": "Check output for TOM-31: Cross-storage PII and secret discovery scan log (with OCR and sample test)",
             "description": "Criterion: pii-secret-scan-log records dated scan results across laptop, cloud drives, email attachments, notes, and code repos with OCR enabled and synthetic sample-file test verification within 90 days. | Observed: Evidence 'pii-secret-scan-log' reviewed 15 day(s) ago (2026-11-26, via metadata).",
             "methods": [
@@ -729,7 +729,7 @@
             ]
           },
           {
-            "uuid": "1b99dad1-b178-4412-9e54-22ab33958f99",
+            "uuid": "b3d8d5a7-4ffc-4a2f-967a-314d2ea3925c",
             "title": "Check output for TOM-33: Data subject request procedure and log",
             "description": "Criterion: dsr-log file (procedure + request log with one-month deadline) exists in local evidence folder and was reviewed within 365 days. | Observed: Evidence 'dsr-log' reviewed 30 day(s) ago (2026-11-11, via metadata).",
             "methods": [
@@ -750,7 +750,7 @@
             ]
           },
           {
-            "uuid": "88489cdb-08a5-4936-9bfd-a9d10009dfe1",
+            "uuid": "199fdde2-c267-4b21-987a-bc5b38be4906",
             "title": "Check output for TOM-34: Proof of consent for newsletter and marketing",
             "description": "Criterion: consent-records file (double opt-in setting, export location, withdrawal handling) exists and was reviewed within 180 days. | Observed: Evidence 'consent-records' reviewed 60 day(s) ago (2026-10-12, via metadata).",
             "methods": [
@@ -771,7 +771,7 @@
             ]
           },
           {
-            "uuid": "f4d224db-127f-45ff-8acf-25ce481a3556",
+            "uuid": "6e162225-4325-496d-b863-1801b35156eb",
             "title": "Check output for TOM-35: Website served over trusted TLS",
             "description": "Criterion: Website (params.host or TOM_SITE_HOST) presents a trusted certificate over TLS 1.2+ valid for at least 14 more days. | Observed: Website serves a trusted certificate over TLSv1.3, valid 71 more day(s).",
             "methods": [
@@ -792,7 +792,7 @@
             ]
           },
           {
-            "uuid": "30105a49-34ab-4f5c-bf70-935cc06c691a",
+            "uuid": "0c6b773a-5f0c-4d22-8684-3d2c57ac651e",
             "title": "Check output for TOM-36: Cookie consent and privacy-friendly website defaults",
             "description": "Criterion: Manual attestation within 180 days: no non-essential cookies or analytics before consent (Telecommunicatiewet art. 11.7a) and no pre-ticked consent boxes. | Observed: Attested 45 day(s) ago (2026-10-27): No analytics cookies before consent; no pre-ticked boxes.",
             "methods": [
@@ -813,7 +813,7 @@
             ]
           },
           {
-            "uuid": "d30c2656-c1ba-410a-8ff4-dfcf321f186d",
+            "uuid": "6c6423e0-499c-4905-85ce-ec1c12bdfd0a",
             "title": "Check output for TOM-37: Feedback form review and 12-month deletion",
             "description": "Criterion: Manual attestation within 90 days: feedback entries reviewed, entries with personal or client data removed, entries older than 12 months deleted. | Observed: Attestation expired: 101 day(s) old (attested 2026-09-01, limit 90 days).",
             "methods": [
@@ -836,7 +836,7 @@
         ],
         "findings": [
           {
-            "uuid": "eb9bf56c-1442-4fb9-846b-cb15963ebcfb",
+            "uuid": "d1508f89-f472-464e-8d00-6730a5dd4bda",
             "title": "TOM-01: Full-disk encryption (FileVault) (pass)",
             "description": "FileVault full-disk encryption is On.",
             "target": {
@@ -849,7 +849,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "53a7c2b8-8825-46c7-a5ac-f5a8864050c8"
+                "observation-uuid": "6be05ef5-a3fa-4b1e-8233-dca66c329de9"
               }
             ],
             "props": [
@@ -876,7 +876,7 @@
             ]
           },
           {
-            "uuid": "a0988283-bfbc-463a-ba73-a9624d76c910",
+            "uuid": "507d4193-0373-4a72-9cfb-d074444b2f76",
             "title": "TOM-02: Host application firewall enabled (pass)",
             "description": "macOS Application Firewall is enabled.",
             "target": {
@@ -889,7 +889,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b964f7cc-6efd-4e9c-bef9-d5b6111c1ce3"
+                "observation-uuid": "4b17b46b-08bf-4ae2-bee5-d2102fa2ec7d"
               }
             ],
             "props": [
@@ -916,7 +916,7 @@
             ]
           },
           {
-            "uuid": "90fa0bfd-8a3c-40c1-93c5-bb620214afd7",
+            "uuid": "2a42bfaf-199d-441d-862c-1517b1785129",
             "title": "TOM-03: Operating system security updates current (pass)",
             "description": "No pending macOS software updates.",
             "target": {
@@ -929,7 +929,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "3ee623cb-9d4a-4105-a4c1-b2c771f35b83"
+                "observation-uuid": "2756ab18-8ea7-4673-849d-7a0641c22455"
               }
             ],
             "props": [
@@ -956,7 +956,7 @@
             ]
           },
           {
-            "uuid": "dfebc441-df36-43b2-b71a-86a33f6fdc7e",
+            "uuid": "889af8fa-dbf1-4d31-96d7-f82b64328c41",
             "title": "TOM-04: Regular encrypted backups (Time Machine) (pass)",
             "description": "Latest Time Machine backup is 2 day(s) old (2026-12-09).",
             "target": {
@@ -969,7 +969,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "bdb8d17c-dc9e-49a0-a29c-a5eabd2a97a4"
+                "observation-uuid": "885df359-6ea6-41ee-bf4b-2a22ba1d004b"
               }
             ],
             "props": [
@@ -996,7 +996,7 @@
             ]
           },
           {
-            "uuid": "583a00f5-84ae-4d43-85c1-0826614bc43f",
+            "uuid": "0e0b4471-9d72-4be3-8cab-304e56d5d418",
             "title": "TOM-05: Record of Processing Activities (RoPA) (pass)",
             "description": "Evidence 'processing-register' reviewed 45 day(s) ago (2026-10-27, via metadata).",
             "target": {
@@ -1009,7 +1009,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "845162d4-ddc0-480f-a32f-fb25f60e03cc"
+                "observation-uuid": "094eea94-8f3f-4019-be7b-83ae9be0ccf0"
               }
             ],
             "props": [
@@ -1036,7 +1036,7 @@
             ]
           },
           {
-            "uuid": "a27496f6-2f3b-43ba-a1cf-b794ac086db3",
+            "uuid": "719e2fe0-3553-42fa-b2b8-2ca09e86961a",
             "title": "TOM-06: Client and website Privacy Notice (pass)",
             "description": "Evidence 'privacy-notice' reviewed 45 day(s) ago (2026-10-27, via metadata).",
             "target": {
@@ -1049,7 +1049,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "92a1ad7a-3ba9-419b-837f-9cd08bcd2a34"
+                "observation-uuid": "fc65d2bb-7599-4b17-888c-c3b5f678dfeb"
               }
             ],
             "props": [
@@ -1076,7 +1076,7 @@
             ]
           },
           {
-            "uuid": "4d242056-30c4-4121-b96a-46ac9511a66e",
+            "uuid": "33473d51-4c6b-46a8-bdd1-ba921847d4ac",
             "title": "TOM-07: Data Retention and Deletion Schedule (pass)",
             "description": "Evidence 'retention-schedule' reviewed 120 day(s) ago (2026-08-13, via metadata).",
             "target": {
@@ -1089,7 +1089,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "8e66c267-ce03-479e-a58c-687faf950699"
+                "observation-uuid": "7a196c38-1b6b-45b2-af43-2358900b86bc"
               }
             ],
             "props": [
@@ -1116,7 +1116,7 @@
             ]
           },
           {
-            "uuid": "6ffd8af6-aa57-483f-b21d-a119bbf2d226",
+            "uuid": "2fe9dccc-d37b-4ccd-a1f6-c348e852dc21",
             "title": "TOM-08: Processor and Sub-processor DPA Register (fail)",
             "description": "Evidence 'processor-dpa-list' is stale: 390 day(s) old (last reviewed 2025-11-16, limit 365 days).",
             "target": {
@@ -1129,7 +1129,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "055eb5dc-f847-41ff-bf37-a378de6b3452"
+                "observation-uuid": "040dff3e-1833-44df-ba54-d673eda16a8f"
               }
             ],
             "props": [
@@ -1156,7 +1156,7 @@
             ]
           },
           {
-            "uuid": "781f2e52-205a-4f08-8e0e-aef07490053f",
+            "uuid": "ff11b36b-ef29-4098-be51-0b13dd280e41",
             "title": "TOM-09: Personal Data Breach Log and Notification Runbook (pass)",
             "description": "Evidence 'breach-log' reviewed 30 day(s) ago (2026-11-11, via metadata).",
             "target": {
@@ -1169,7 +1169,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "53b86531-1a00-43a4-80ff-77a0aa39ea04"
+                "observation-uuid": "89ad20be-d511-41da-9ebd-4ecbcb25dd12"
               }
             ],
             "props": [
@@ -1196,7 +1196,7 @@
             ]
           },
           {
-            "uuid": "1043c8c8-6251-4648-92ac-4388222b046e",
+            "uuid": "f248476f-3f18-40b9-8761-244d7b562e08",
             "title": "TOM-10: DPIA Screening and DPO Necessity Decision (pass)",
             "description": "Evidence 'dpia-dpo-decision' reviewed 90 day(s) ago (2026-09-12, via metadata).",
             "target": {
@@ -1209,7 +1209,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "a04942cd-5854-4626-a11a-5b0956d2fe2f"
+                "observation-uuid": "0722ee13-9d5d-4a31-9849-e5425fec9131"
               }
             ],
             "props": [
@@ -1236,7 +1236,7 @@
             ]
           },
           {
-            "uuid": "e008cb6c-87bc-454a-877d-f77366855b36",
+            "uuid": "168effa6-0d07-4fc7-ad5f-3d8cf81aeaa5",
             "title": "TOM-11: Multi-factor authentication on Google and critical accounts (attestation_due)",
             "description": "Attestation expired: 210 day(s) old (attested 2026-05-15, limit 180 days).",
             "target": {
@@ -1249,7 +1249,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "43e1e472-333e-4288-ba42-11fa66703eec"
+                "observation-uuid": "55db526d-798f-41f3-a31e-f8a336bf1217"
               }
             ],
             "props": [
@@ -1276,7 +1276,7 @@
             ]
           },
           {
-            "uuid": "8ef2a48b-e553-4736-a412-7ff6ef6330a4",
+            "uuid": "99472b2b-8d2b-4d59-b5eb-530cf650d601",
             "title": "TOM-12: Password manager and unique credentials enforced (pass)",
             "description": "Attested 60 day(s) ago (2026-10-12): Password manager vault audit.",
             "target": {
@@ -1289,7 +1289,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "041305ee-dc3d-4118-a82a-ebf4a3cbaef1"
+                "observation-uuid": "203489e3-6b59-46dc-bd36-3afe12fe566c"
               }
             ],
             "props": [
@@ -1316,7 +1316,7 @@
             ]
           },
           {
-            "uuid": "a01c7616-3853-4cd3-8e46-832b810abf6d",
+            "uuid": "fcdf2ced-452c-4d8d-b097-1a494cfe8040",
             "title": "TOM-13: Workstation auto-lock and physical device security (pass)",
             "description": "Attested 60 day(s) ago (2026-10-12): Screen lock timeout <= 5 min verified.",
             "target": {
@@ -1329,7 +1329,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "16eda312-e5a4-4a51-bba0-b4736aae402d"
+                "observation-uuid": "92f070e3-46ba-4a48-92a9-71110eeb6c2d"
               }
             ],
             "props": [
@@ -1356,7 +1356,7 @@
             ]
           },
           {
-            "uuid": "56f05f39-0c6a-4425-93ca-34b833cc9d56",
+            "uuid": "e2073e05-79a7-4e0d-9399-e72947246e52",
             "title": "TOM-16: Physical security of premises, safes, and equipment (pass)",
             "description": "Attested 60 day(s) ago (2026-10-12): Locked office & backup drive safe verified.",
             "target": {
@@ -1369,7 +1369,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "7877bb43-7e46-47bb-b5ab-e0d1649ca07f"
+                "observation-uuid": "b9e18308-bf56-4cb8-b005-af52736169c7"
               }
             ],
             "props": [
@@ -1396,7 +1396,7 @@
             ]
           },
           {
-            "uuid": "0ee2b174-1d16-4e38-9bb0-e2b0379aa284",
+            "uuid": "ad1b85a2-5c36-497b-a8c3-7461b0e9d4b7",
             "title": "TOM-17: Network segregation and perimeter firewall (pass)",
             "description": "Attested 60 day(s) ago (2026-10-12): Router firewall and guest VLAN segregation verified.",
             "target": {
@@ -1409,7 +1409,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "e21d70c6-8874-446b-8fae-d9798bc5edbd"
+                "observation-uuid": "5ba57f9b-bce4-4759-91bd-9e367f335abd"
               }
             ],
             "props": [
@@ -1436,7 +1436,7 @@
             ]
           },
           {
-            "uuid": "c732ca3c-164d-4a7c-9aae-62617de44b33",
+            "uuid": "1be87a31-66b4-477f-82bd-b950485654cd",
             "title": "TOM-18: Individual named accounts and authorisation register (pass)",
             "description": "Evidence 'authorisation-register' reviewed 30 day(s) ago (2026-11-11, via metadata).",
             "target": {
@@ -1449,7 +1449,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "0b3f4bf0-5644-4d87-93e5-d3d590e60bf6"
+                "observation-uuid": "8eba4135-f54a-455d-b04d-eff5fefef70f"
               }
             ],
             "props": [
@@ -1476,7 +1476,7 @@
             ]
           },
           {
-            "uuid": "b29e25b0-93ae-481a-b7c8-c318d6d2542a",
+            "uuid": "08815cdd-6094-4d7b-92a3-11ea5d69363f",
             "title": "TOM-19: Least-privilege technical access enforcement and periodic review (pass)",
             "description": "Attested 45 day(s) ago (2026-10-27): Least-privilege roles & semi-annual access review.",
             "target": {
@@ -1489,7 +1489,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "88b5f279-9317-4c55-a7fb-d42b6cbbce00"
+                "observation-uuid": "4f620387-4768-43ea-8147-723240d5ff3c"
               }
             ],
             "props": [
@@ -1516,7 +1516,7 @@
             ]
           },
           {
-            "uuid": "b18ebc3f-4754-4466-b32c-fb5b2759031d",
+            "uuid": "3ea5fd2b-5d93-4b79-814e-ed76066e7d6d",
             "title": "TOM-20: System access and security audit logging (pass)",
             "description": "Attested 45 day(s) ago (2026-10-27): System access and authentication logfiles verified.",
             "target": {
@@ -1529,7 +1529,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "9fbf93ca-a23c-4c81-a020-7dfe82354d6a"
+                "observation-uuid": "ea7a214d-59f6-43a7-a218-c4e93274c39d"
               }
             ],
             "props": [
@@ -1556,7 +1556,7 @@
             ]
           },
           {
-            "uuid": "13177840-3017-4139-9618-086ad4ebbb09",
+            "uuid": "d4b63ce2-1516-439f-ad49-aaf2ed5ad06f",
             "title": "TOM-21: Technical vulnerability and patch management procedure (pass)",
             "description": "Evidence 'patch-management' reviewed 45 day(s) ago (2026-10-27, via metadata).",
             "target": {
@@ -1569,7 +1569,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "e1f40d3a-f6a0-4f01-af64-19aea9bb2450"
+                "observation-uuid": "81500a81-1f95-41fb-8304-8233e2baeb2c"
               }
             ],
             "props": [
@@ -1596,7 +1596,7 @@
             ]
           },
           {
-            "uuid": "4f0826ff-1801-4dbc-a434-3200e05b751b",
+            "uuid": "f210f6b7-e3d5-4229-a874-372aef5e5eaa",
             "title": "TOM-22: Browsers, third-party apps, and anti-malware definitions current (pass)",
             "description": "Attested 20 day(s) ago (2026-11-21): Browsers, apps, and XProtect signatures current.",
             "target": {
@@ -1609,7 +1609,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "db201021-7c3b-4384-b07d-60c856020bad"
+                "observation-uuid": "add18753-d639-4184-aaff-b10f0db0433e"
               }
             ],
             "props": [
@@ -1636,7 +1636,7 @@
             ]
           },
           {
-            "uuid": "f9c1ab7f-6253-4e10-8916-f5a9e70e54ef",
+            "uuid": "165bfdb9-7046-4c7e-b6ad-215f34840fef",
             "title": "TOM-23: Backup restore testing and timely recovery verification (pass)",
             "description": "Evidence 'backup-restore-test' reviewed 40 day(s) ago (2026-11-01, via metadata).",
             "target": {
@@ -1649,7 +1649,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "a82d303e-45a3-4965-a83b-162755932e6f"
+                "observation-uuid": "006330d4-3822-4b56-a841-00f7ee2c48ef"
               }
             ],
             "props": [
@@ -1676,7 +1676,7 @@
             ]
           },
           {
-            "uuid": "0dc000da-bd9c-43c5-9dcd-482983d5136b",
+            "uuid": "84c0d9ac-da8b-4ffd-b523-08d1ecf5bd26",
             "title": "TOM-24: System redundancy and single-point-of-failure assessment (pass)",
             "description": "Evidence 'redundancy-assessment' reviewed 90 day(s) ago (2026-09-12, via metadata).",
             "target": {
@@ -1689,7 +1689,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "5ce9bfdd-2a9e-44ba-9ceb-2730de6613bc"
+                "observation-uuid": "95f91e23-19ef-4ae9-8bcc-35dc61d6193f"
               }
             ],
             "props": [
@@ -1716,7 +1716,7 @@
             ]
           },
           {
-            "uuid": "6ae508a9-dd14-4a4f-bccb-90a8612cf87d",
+            "uuid": "d3c77a4b-8a49-4a90-a30b-b012c31bc493",
             "title": "TOM-26: Encryption of personal data in transit and in cloud/portable storage (pass)",
             "description": "Attested 60 day(s) ago (2026-10-12): TLS/HTTPS and encrypted archive transfers verified.",
             "target": {
@@ -1729,7 +1729,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "56946418-461a-44f5-a4ea-59a449df4549"
+                "observation-uuid": "82393aee-4741-4808-93e0-9d93783620b4"
               }
             ],
             "props": [
@@ -1756,7 +1756,7 @@
             ]
           },
           {
-            "uuid": "2bb3dcc8-b18b-4bdb-826c-178696752b38",
+            "uuid": "c9d6afd6-33fa-4ed6-a6f6-1d7711fad2bd",
             "title": "TOM-27: Keyed cryptographic hashing for pseudonymisation of personal data (pass)",
             "description": "Attested 60 day(s) ago (2026-10-12): Keyed HMAC-SHA256 pseudonymisation policy verified.",
             "target": {
@@ -1769,7 +1769,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "88b8743a-1514-43de-acda-254e127c3707"
+                "observation-uuid": "e7c2b7df-7fda-4813-8c33-ed84f0ae5bfa"
               }
             ],
             "props": [
@@ -1796,7 +1796,7 @@
             ]
           },
           {
-            "uuid": "f8769837-0963-4579-a51d-810a1fc3a246",
+            "uuid": "276092a1-d47d-4056-bd8f-e504a19ef504",
             "title": "TOM-28: Data minimisation via client-side and on-device processing (pass)",
             "description": "Evidence 'privacy-by-design-architecture' reviewed 90 day(s) ago (2026-09-12, via metadata).",
             "target": {
@@ -1809,7 +1809,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6671273d-8f26-4e19-8ce7-e40f984e95e1"
+                "observation-uuid": "ad5a65a9-ae46-49e1-b7c7-c7bad6a9e585"
               }
             ],
             "props": [
@@ -1836,7 +1836,7 @@
             ]
           },
           {
-            "uuid": "95b9607d-973f-45ea-add2-a1aa0469619d",
+            "uuid": "c0c1c449-3175-466e-b1e5-101942d6fa40",
             "title": "TOM-29: AI tool, plugin, and browser extension allow-list (pass)",
             "description": "Evidence 'ai-tool-allowlist' reviewed 30 day(s) ago (2026-11-11, via metadata).",
             "target": {
@@ -1849,7 +1849,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b3f893b0-4da4-4957-8f3e-6c161434ec4e"
+                "observation-uuid": "76f2cf10-5e01-4e0c-93fe-aac0f982b5da"
               }
             ],
             "props": [
@@ -1876,7 +1876,7 @@
             ]
           },
           {
-            "uuid": "b60fa69f-05d0-4470-bdc3-8d42a36ff42c",
+            "uuid": "87dad277-e280-496d-9f01-7c943ae5acef",
             "title": "TOM-30: Pseudonymisation or anonymisation of personal data before AI tool input (pass)",
             "description": "Attested 30 day(s) ago (2026-11-11): Pre-AI PII pseudonymisation/anonymisation verified.",
             "target": {
@@ -1889,7 +1889,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "f56ea482-9f74-4f35-bbc1-bf9da952d170"
+                "observation-uuid": "00ab436d-bb4b-4890-bc39-d87eb356dd37"
               }
             ],
             "props": [
@@ -1916,7 +1916,7 @@
             ]
           },
           {
-            "uuid": "d11a993c-b970-4d45-833a-645b8d4834fc",
+            "uuid": "f938e2c1-4d12-4357-b510-0d317f90ffd5",
             "title": "TOM-31: Cross-storage PII and secret discovery scan log (with OCR and sample test) (pass)",
             "description": "Evidence 'pii-secret-scan-log' reviewed 15 day(s) ago (2026-11-26, via metadata).",
             "target": {
@@ -1929,7 +1929,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "319ab491-91d3-4a77-94f1-6cab3322020f"
+                "observation-uuid": "448617e9-ff1e-4065-8ee0-3cca598c3443"
               }
             ],
             "props": [
@@ -1956,7 +1956,7 @@
             ]
           },
           {
-            "uuid": "71a0e42c-a163-47eb-884d-6e4b296f6ffe",
+            "uuid": "d4d45e0b-bacc-40f0-983f-0dcf7eebbc45",
             "title": "TOM-33: Data subject request procedure and log (pass)",
             "description": "Evidence 'dsr-log' reviewed 30 day(s) ago (2026-11-11, via metadata).",
             "target": {
@@ -1969,7 +1969,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "1b99dad1-b178-4412-9e54-22ab33958f99"
+                "observation-uuid": "b3d8d5a7-4ffc-4a2f-967a-314d2ea3925c"
               }
             ],
             "props": [
@@ -1996,7 +1996,7 @@
             ]
           },
           {
-            "uuid": "7c9ad0fe-f78c-4b05-b619-15b4478c3353",
+            "uuid": "aac8ec11-54d7-4073-9a7d-7898c33d7cd5",
             "title": "TOM-34: Proof of consent for newsletter and marketing (pass)",
             "description": "Evidence 'consent-records' reviewed 60 day(s) ago (2026-10-12, via metadata).",
             "target": {
@@ -2009,7 +2009,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "88489cdb-08a5-4936-9bfd-a9d10009dfe1"
+                "observation-uuid": "199fdde2-c267-4b21-987a-bc5b38be4906"
               }
             ],
             "props": [
@@ -2036,7 +2036,7 @@
             ]
           },
           {
-            "uuid": "d59bf0c3-db13-46c3-bd7d-f69ee08a339f",
+            "uuid": "2e3109ca-49fb-4bca-b53b-395c8949a0ca",
             "title": "TOM-35: Website served over trusted TLS (pass)",
             "description": "Website serves a trusted certificate over TLSv1.3, valid 71 more day(s).",
             "target": {
@@ -2049,7 +2049,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "f4d224db-127f-45ff-8acf-25ce481a3556"
+                "observation-uuid": "6e162225-4325-496d-b863-1801b35156eb"
               }
             ],
             "props": [
@@ -2076,7 +2076,7 @@
             ]
           },
           {
-            "uuid": "6aae10f2-fc8b-46f9-893b-a90be76a4c02",
+            "uuid": "c5086a6f-7597-4e13-a1c3-9935e2bcc9eb",
             "title": "TOM-36: Cookie consent and privacy-friendly website defaults (pass)",
             "description": "Attested 45 day(s) ago (2026-10-27): No analytics cookies before consent; no pre-ticked boxes.",
             "target": {
@@ -2089,7 +2089,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "30105a49-34ab-4f5c-bf70-935cc06c691a"
+                "observation-uuid": "0c6b773a-5f0c-4d22-8684-3d2c57ac651e"
               }
             ],
             "props": [
@@ -2116,7 +2116,7 @@
             ]
           },
           {
-            "uuid": "8cc898fc-c25b-495e-9d03-febe6f8a8160",
+            "uuid": "0f9b90c7-644c-4107-a31d-285003bf4f0f",
             "title": "TOM-37: Feedback form review and 12-month deletion (attestation_due)",
             "description": "Attestation expired: 101 day(s) old (attested 2026-09-01, limit 90 days).",
             "target": {
@@ -2129,7 +2129,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d30c2656-c1ba-410a-8ff4-dfcf321f186d"
+                "observation-uuid": "6c6423e0-499c-4905-85ce-ec1c12bdfd0a"
               }
             ],
             "props": [
