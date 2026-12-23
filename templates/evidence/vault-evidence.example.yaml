@@ -1,0 +1,10 @@
+# Copy to <evidence folder>/vault-evidence.yaml (never into the repository).
+# Each stem listed here is checked in the vault by document ID; stems not listed
+# fall back to Notion (if mapped there) or to local files in the evidence folder.
+# Add a line only once the document exists. Keep logs with personal data (dsr-log,
+# breach-log, consent-records) as local files: Git history cannot be cleaned.
+vault:
+  path: ~/vaults/GRC
+  documents:
+    processing-register: REC-01
+    privacy-notice: POL-01
