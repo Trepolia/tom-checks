@@ -11,7 +11,7 @@ from typing import Any, Optional
 
 import yaml
 
-from checks import CheckResult, attestation, evidence, gdrive, mac, notion, utc_now_iso, web
+from checks import CheckResult, attestation, evidence, gdrive, mac, notion, utc_now_iso, vault, web
 from oscal.exporter import build_oscal_assessment_results
 from report.dashboard import render_dashboard_html
 
@@ -79,6 +79,7 @@ def evaluate_control(
     evidence_dir: Optional[Path],
     attestations: dict[str, dict[str, Any]],
     notion_config: Optional[dict[str, Any]] = None,
+    vault_config: Optional[dict[str, Any]] = None,
 ) -> CheckResult:
     """Dispatch a single catalog control to its check function."""
     check_name = control.get("check", "")
@@ -93,6 +94,14 @@ def evaluate_control(
     if check_name == "mac.check_timemachine":
         return mac.check_timemachine(max_age_days=int(params.get("max_age_days", 7)))
     if check_name == "evidence.check_evidence_freshness":
+        doc_id = vault.document_for_stem(vault_config or {}, str(params["stem"]))
+        if doc_id:
+            return vault.check_document(
+                doc_id=doc_id,
+                stem=str(params["stem"]),
+                max_age_days=int(params.get("max_age_days", 365)),
+                config=vault_config,
+            )
         page_id = notion.page_for_stem(notion_config or {}, str(params["stem"]))
         if page_id:
             return notion.check_page_freshness(
@@ -428,12 +437,15 @@ def main(argv: Optional[list[str]] = None) -> int:
         )
         attestations_data = attestation.load_attestations(att_path)
         notion_config = notion.load_config(evidence_dir)
+        vault_config = vault.load_config(evidence_dir)
 
         evaluations = []
         for ctrl in controls:
             if not ctrl.get("enabled", True):
                 continue
-            result = evaluate_control(ctrl, evidence_dir, attestations_data, notion_config)
+            result = evaluate_control(
+                ctrl, evidence_dir, attestations_data, notion_config, vault_config
+            )
             evaluations.append((ctrl, result))
 
     out_dir.mkdir(parents=True, exist_ok=True)

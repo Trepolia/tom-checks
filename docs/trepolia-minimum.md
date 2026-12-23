@@ -63,10 +63,10 @@ To add one, put its ID in the profile's `include` list.
 
 ## Open points
 
-- **Evidence lives in Notion.** Evidence controls read the review date and
-  status of Trepolia's own filled-in Notion pages (setup:
-  [`notion-evidence.md`](notion-evidence.md)). Keep those pages apart from the
-  public master pack templates.
+- **Evidence lives in the GRC vault.** Policies and registers are read by
+  document ID from the private vault (setup: [`vault-evidence.md`](vault-evidence.md));
+  only approved documents pass. Logs with personal data stay as local files in
+  the evidence folder. The Notion pack holds the public guide and templates.
 - **Website host:** set `--site-host` when installing the schedule, or TOM-35
   reports an error.
 - **Google account type:** a personal Google account runs on consumer terms with

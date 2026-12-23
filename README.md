@@ -77,6 +77,7 @@ controls/tom-catalog.yaml (OSCAL-like baseline)
 - **Evidence-freshness checks (`checks/evidence.py`):** Looks up each document stem in `TOM_EVIDENCE_DIR` (or `--evidence-dir`). Prefers an explicit `last_reviewed: YYYY-MM-DD` field in Markdown/YAML frontmatter (so file copies or cloud syncs do not reset freshness), falling back to file `mtime` for PDFs/CSVs.
 - **Website check (`checks/web.py`):** Opens a verified TLS connection to the host in `params.host` or `TOM_SITE_HOST` and checks the protocol version and the days left on the certificate. The host name is not written into results.
 - **Notion evidence checks (`checks/notion.py`):** For stems mapped in `notion-evidence.yaml`, reads the page properties `Last reviewed` and `Status` via the Notion API (status `Template` fails). Content, titles and page IDs are never written into reports.
+- **Vault evidence checks (`checks/vault.py`):** For stems mapped in `vault-evidence.yaml`, finds the document by ID in a local Markdown vault and requires `status: approved`, a recent `approved_on` and a `next_review` that has not passed. Text, titles and paths are never written into reports.
 - **Attestation checks (`checks/attestation.py`):** Reads `attestations.yaml` from the local evidence directory and returns `attestation_due` if a control has no record or its `attested_date` has expired.
 
 ---
@@ -162,6 +163,13 @@ The guide's **TOM Register** template (step 9) is the human-readable view of
 register and its automated or evidence check in this report match. The
 protection need of each activity is rated in the processing register
 (`processing-register.md`, column *Protection need*), not in the catalog.
+
+## Evidence kept in a docs-as-code vault
+
+Map evidence stems to document IDs in `<evidence folder>/vault-evidence.yaml`, and
+tom-checks reads each document's approval status and review dates from a local
+folder such as an Obsidian vault under Git. Setup:
+[`docs/vault-evidence.md`](docs/vault-evidence.md).
 
 ## Evidence kept in Notion
 
