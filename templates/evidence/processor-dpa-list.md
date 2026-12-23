@@ -2,7 +2,7 @@
 status: template
 last_reviewed:
 owner: practice-owner
-source: master pack section 5 and "Data Processing Agreement Draft Template"
+source: GDPR/AVG guide, step 6, and "Data Processing Agreement Draft Template"
 ---
 # Processor and DPA register (GDPR Art. 28)
 

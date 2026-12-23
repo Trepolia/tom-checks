@@ -153,6 +153,15 @@ python3 run.py --profile trepolia-minimum            # or --profile path/to/prof
 Starter evidence files are in `templates/evidence/`. Each carries
 `status: template`, and a file with that flag always fails its check, so copying
 a template cannot turn a control green before the content is written.
+Each template's `source:` line names the step of the
+[Practical GDPR/AVG Guide](https://flame-orangutan-cb7.notion.site/Practical-GDPR-AVG-Guide-and-Implementation-Toolkit-for-Freelancers-and-SMEs-434296fe30264fc2a4a68a6e6314be7b)
+it implements.
+
+The guide's **TOM Register** template (step 9) is the human-readable view of
+`controls/tom-catalog.yaml`: use the same TOM IDs in both, so a measure in the
+register and its automated or evidence check in this report match. The
+protection need of each activity is rated in the processing register
+(`processing-register.md`, column *Protection need*), not in the catalog.
 
 ## Evidence kept in Notion
 

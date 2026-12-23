@@ -2,7 +2,7 @@
 status: template
 last_reviewed:
 owner: practice-owner
-source: master pack RoPA PA-04 and section 3
+source: GDPR/AVG guide, steps 2-3, and register row PA-04
 ---
 # Proof of consent: newsletter and marketing (GDPR Art. 7(1))
 

@@ -2,7 +2,7 @@
 status: template
 last_reviewed:
 owner: practice-owner
-source: master pack section 6 and privacy statement section 3
+source: GDPR/AVG guide, step 5 (AI tools); privacy statement section 3
 ---
 # AI tool, plugin and browser extension allow-list
 

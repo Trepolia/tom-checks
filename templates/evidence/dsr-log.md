@@ -2,7 +2,7 @@
 status: template
 last_reviewed:
 owner: practice-owner
-source: master pack section 10
+source: GDPR/AVG guide, step 10, and "Data Subject Request Log"
 ---
 # Data subject request procedure and log (GDPR Art. 12-22)
 

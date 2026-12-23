@@ -2,7 +2,7 @@
 status: template
 last_reviewed:
 owner: practice-owner
-source: periods from the master pack RoPA and privacy statement section 4
+source: GDPR/AVG guide, step 4; periods from the register and privacy statement section 4
 ---
 # Retention and deletion schedule (GDPR Art. 5(1)(e))
 
