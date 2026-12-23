@@ -198,6 +198,8 @@ python3 -m unittest discover -s tests -v
 
 - `out/` and `local-evidence/` are gitignored; keep real evidence files outside the repository.
 - No personal data, client names, hostnames, or hardware serials are stored in OSCAL observations or HTML reports.
+- Every push and pull request runs **Publish checks**: gitleaks over the full Git history and `scripts/check_publish.py` (emails, home-directory paths, IBANs in tracked files). Run `python3 scripts/check_publish.py` locally before you commit.
+- Report vulnerabilities privately, see [`SECURITY.md`](SECURITY.md).
 
 ---
 
