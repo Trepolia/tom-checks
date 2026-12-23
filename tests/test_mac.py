@@ -73,12 +73,12 @@ class TestMacChecks(unittest.TestCase):
 
     def test_timemachine_recent_passes_and_sanitizes_path(self) -> None:
         recent = (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%d-%H%M%S")
-        raw_path = f"/Volumes/SecretClientDrive/Backups.backupdb/Tetianas-MacBook/{recent}\n"
+        raw_path = f"/Volumes/SecretClientDrive/Backups.backupdb/Example-MacBook/{recent}\n"
         with patch("checks.mac.subprocess.run", return_value=_completed(stdout=raw_path)):
             res = mac.check_timemachine(max_age_days=7)
         self.assertEqual(res.status, "pass")
         self.assertNotIn("SecretClientDrive", res.summary)
-        self.assertNotIn("Tetianas-MacBook", res.summary)
+        self.assertNotIn("Example-MacBook", res.summary)
 
     def test_timemachine_stale_fails(self) -> None:
         old = (datetime.now(timezone.utc) - timedelta(days=20)).strftime("%Y-%m-%d-%H%M%S")
